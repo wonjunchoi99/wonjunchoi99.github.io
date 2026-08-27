@@ -3,2138 +3,453 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ikea</title>
-
-    <link rel="stylesheet" href="css/style.css">
-
-    <script defer src="js/index.js"></script>
-
+    <title>Wonjun - Frontend Developer</title>
+    <meta name="description" content="프론트엔드 개발자 Wonjun의 포트폴리오입니다.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f4b99'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+    <!-- 취미 슬라이드에 사용하는 Swiper 라이브러리 (CDN, 빌드 도구 불필요) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <!-- index.css를 Swiper 스타일보다 나중에 불러와서, 같은 우선순위일 때 우리 커스텀 스타일이 항상 이기도록 함 -->
+    <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    
-    <div class="intro">
 
-        <div class="intro_logo_black">
-
-            <img src="img/intro/black_logo.png" alt="검정로고">
-
-        </div>
-
-        <div class="intro_logo">
-
-            <img src="img/intro/logo.png" alt="로고">
-
-        </div>
-
+    <!-- 사이트 전체에 깔리는 질감(그레인) + 움직이는 그라데이션 배경 (고정, 스크롤에 영향 없음) -->
+    <div class="grain" aria-hidden="true"></div>
+    <div class="ambient" aria-hidden="true">
+        <span class="ambient__orb ambient__orb--a"></span>
+        <span class="ambient__orb ambient__orb--b"></span>
+        <span class="ambient__orb ambient__orb--c"></span>
     </div>
 
-    <div class="warp">
+    <header class="nav" id="site-nav">
+        <div class="nav__inner">
+            <a href="#top" class="nav__brand">Wonjun<span class="nav__brand-dot">.</span></a>
 
-        <div class="header">
+            <div class="nav__right">
+                <nav class="nav__links" aria-label="주 메뉴">
+                    <a href="#about" data-nav-link>About</a>
+                    <a href="#work" data-nav-link>Work</a>
+                    <a href="#contact" data-nav-link>Contact</a>
+                </nav>
 
-            <div class="searchbox">
+                <button class="theme-toggle" id="theme-toggle" aria-label="다크모드 전환">
+                    <svg class="theme-toggle__sun" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="1.6"/>
+                        <path d="M10 1.5V4M10 16V18.5M18.5 10H16M4 10H1.5M15.6 4.4L13.9 6.1M6.1 13.9L4.4 15.6M15.6 15.6L13.9 13.9M6.1 6.1L4.4 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="theme-toggle__moon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M17 11.5A7 7 0 1 1 8.5 3a5.5 5.5 0 0 0 8.5 8.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    </svg>
+                </button>
 
-                <form class="search_box" action="" method="get">
+                <button class="nav__toggle" id="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </div>
 
-                    <input class="search_txt" type="text" name="" placeholder="검색어를 입력하세요.">
+        <div class="nav__mobile" id="nav-mobile">
+            <a href="#about" data-nav-link>About</a>
+            <a href="#work" data-nav-link>Work</a>
+            <a href="#contact" data-nav-link>Contact</a>
+        </div>
+    </header>
 
-                    <button class="search_btn" type="submit"></button>
+    <main id="top">
 
-                </form>
+        <section class="hero" id="hero">
+            <div class="scene-glow" aria-hidden="true">
+                <span class="scene-glow__orb scene-glow__orb--a"></span>
+                <span class="scene-glow__orb scene-glow__orb--b"></span>
+                <span class="scene-glow__orb scene-glow__orb--c"></span>
+            </div>
+            <div class="hero__inner">
+                <p class="hero__eyebrow reveal">Frontend Developer</p>
+                <!-- TODO: 이름/직무 소개는 실제 정보로 교체하세요 -->
+                <h1 class="hero__headline reveal">생각을 코드로,<br>코드를 경험으로.</h1>
+                <p class="hero__subtext reveal">
+                    프론트엔드 개발자 Wonjun입니다. 두 개의 프로젝트로 화면을 만드는 방식을 보여드립니다.
+                </p>
+                <div class="hero__actions reveal">
+                    <a href="#work" class="btn btn--primary">
+                        작업 보기
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
 
-                <div class="search_icon">
-                    <img src="img/header/searchicon.png" alt="">
+        <section class="about" id="about">
+            <div class="section__inner about__inner">
+                <h2 class="section__title reveal">About</h2>
+
+                <div class="about__profile reveal">
+                    <div class="about__photo">
+                        <!--
+                            TODO: 프로필 사진으로 교체
+                            <img src="이미지경로.jpg" alt="프로필 사진">
+                        -->
+                        <div class="placeholder-media">
+                            <span>프로필 사진<em>추후 교체 예정</em></span>
+                        </div>
+                    </div>
+                    <p class="about__intro">
+                        <!-- TODO: 자기소개 문구로 교체하세요 -->
+                        자기소개 문구가 들어갈 자리입니다. 어떤 개발자인지, 어떤 태도로 일하는지 짧게 적어주세요.
+                    </p>
                 </div>
 
-            </div>
+                <div class="about__grid">
+                    <div class="about__col">
+                        <div class="about__block">
+                            <h3 class="about__label reveal">Skills</h3>
+                            <!-- TODO: 실제 스킬과 숙련도(%)로 교체하세요 -->
+                            <div class="skill-bars" data-stagger>
+                                <div class="skill-bar">
+                                    <div class="skill-bar__top"><span>HTML / CSS</span><span class="skill-bar__value">90%</span></div>
+                                    <div class="skill-bar__track"><div class="skill-bar__fill" data-level="90"></div></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-bar__top"><span>JavaScript</span><span class="skill-bar__value">80%</span></div>
+                                    <div class="skill-bar__track"><div class="skill-bar__fill" data-level="80"></div></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-bar__top"><span>Cafe24</span><span class="skill-bar__value">85%</span></div>
+                                    <div class="skill-bar__track"><div class="skill-bar__fill" data-level="85"></div></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-bar__top"><span>Photoshop</span><span class="skill-bar__value">75%</span></div>
+                                    <div class="skill-bar__track"><div class="skill-bar__fill" data-level="75"></div></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-bar__top"><span>Git</span><span class="skill-bar__value">70%</span></div>
+                                    <div class="skill-bar__track"><div class="skill-bar__fill" data-level="70"></div></div>
+                                </div>
+                            </div>
+                        </div>
 
-            <div class="mainlogo">
-                <a href="#">
-                    <img src="img/header/ikeamain_logo.png" alt="로고">
+                        <div class="about__block">
+                            <h3 class="about__label reveal">Experience</h3>
+                            <ul class="about__career" data-stagger>
+                                <!-- TODO: 실제 경력 정보로 교체하세요 (직무 / 회사명 / 기간 / 설명) -->
+                                <li class="career-item">
+                                    <div class="career-item__top">
+                                        <span class="career-item__role">직무 · 회사명</span>
+                                        <span class="career-item__period">2022 - 2024</span>
+                                    </div>
+                                    <p class="career-item__desc">담당했던 업무를 한두 줄로 적어주세요.</p>
+                                </li>
+                                <li class="career-item">
+                                    <div class="career-item__top">
+                                        <span class="career-item__role">직무 · 회사명</span>
+                                        <span class="career-item__period">2020 - 2022</span>
+                                    </div>
+                                    <p class="career-item__desc">담당했던 업무를 한두 줄로 적어주세요.</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="about__col">
+                        <div class="about__block">
+                            <h3 class="about__label reveal">Education</h3>
+                            <ul class="about__education" data-stagger>
+                                <!-- TODO: 실제 학교/교육 정보로 교체하세요 -->
+                                <li class="edu-item">
+                                    <div class="edu-item__top">
+                                        <span class="edu-item__type">학교</span>
+                                        <span class="edu-item__period">2016 - 2020</span>
+                                    </div>
+                                    <p class="edu-item__name">학교명 · 전공</p>
+                                </li>
+                                <li class="edu-item">
+                                    <div class="edu-item__top">
+                                        <span class="edu-item__type">교육</span>
+                                        <span class="edu-item__period">2021</span>
+                                    </div>
+                                    <p class="edu-item__name">교육 과정명</p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="about__block">
+                            <h3 class="about__label reveal">Certifications</h3>
+                            <ul class="about__certs" data-stagger>
+                                <!-- TODO: 실제 자격증 정보로 교체하세요 -->
+                                <li class="cert-item">
+                                    <span class="cert-item__name">자격증명</span>
+                                    <span class="cert-item__meta">발급기관 · 2021</span>
+                                </li>
+                                <li class="cert-item">
+                                    <span class="cert-item__name">자격증명</span>
+                                    <span class="cert-item__meta">발급기관 · 2020</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="work" id="work">
+            <div class="scene-glow" aria-hidden="true">
+                <span class="scene-glow__orb scene-glow__orb--a"></span>
+                <span class="scene-glow__orb scene-glow__orb--b"></span>
+                <span class="scene-glow__orb scene-glow__orb--c"></span>
+            </div>
+            <div class="section__inner">
+                <h2 class="section__title reveal">Work</h2>
+
+                <div class="work__group">
+                <h3 class="subsection-label reveal">웹 프로젝트</h3>
+                <div class="work__list">
+
+                    <!-- Project 1: 수피젠 (SOOPEAZEN) -->
+                    <article class="project">
+                        <div class="project__media-group">
+                            <div class="project__media project__media--desktop reveal-media">
+                                <!--
+                                    TODO: 수피젠 PC 화면 배너 이미지로 교체
+                                    아래 div를 지우고 다음처럼 넣으면 됩니다.
+                                    <img src="이미지경로.jpg" alt="수피젠 PC 화면">
+                                -->
+                                <div class="placeholder-media">
+                                    <span>수피젠 PC 화면<em>추후 교체 예정</em></span>
+                                </div>
+                            </div>
+                            <div class="project__media project__media--mobile reveal-media">
+                                <!--
+                                    TODO: 수피젠 모바일 화면 이미지로 교체
+                                    <img src="이미지경로.jpg" alt="수피젠 모바일 화면">
+                                -->
+                                <div class="placeholder-media">
+                                    <span>모바일<em>추후 교체</em></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project__body">
+                            <span class="project__index reveal">01</span>
+                            <h3 class="project__title reveal">수피젠 (SOOPEAZEN)</h3>
+                            <p class="project__desc reveal">
+                                택티컬·아웃도어 의류를 판매하는 쇼핑몰입니다. 이전 회사 재직 중 카페24 툴을 활용해 PC와 모바일 화면을 전부 직접 디자인하고 제작했습니다.
+                            </p>
+                            <ul class="project__tags reveal">
+                                <li>Cafe24</li>
+                                <li>E-commerce</li>
+                                <li>Mobile</li>
+                            </ul>
+                            <a href="https://soopeazen.com" target="_blank" rel="noopener noreferrer" class="project__link reveal">
+                                사이트 보기
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="project project--alt reveal">
+                        <div class="project__body">
+                            <span class="project__index">02</span>
+                            <h3 class="project__title">Project Two</h3>
+                            <p class="project__desc">
+                                프로젝트 설명이 들어갈 자리입니다. 어떤 문제를 어떤 방식으로 풀었는지 한두 문장으로 적어주세요.
+                            </p>
+                            <ul class="project__tags">
+                                <li>Web</li>
+                                <li>UI/UX</li>
+                            </ul>
+                            <a href="#" class="project__link">
+                                자세히 보기
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="project__media">
+                            <!--
+                                TODO: 실제 상세페이지 이미지로 교체
+                                <img src="이미지경로.jpg" alt="프로젝트 2 상세페이지">
+                            -->
+                            <div class="placeholder-media">
+                                <span>프로젝트 2 상세페이지 이미지<em>추후 교체 예정</em></span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+                </div>
+
+                <div class="work__group">
+                    <h3 class="subsection-label reveal">이벤트 배너</h3>
+                    <p class="subsection-desc reveal">포토샵으로 제작한 이벤트·프로모션 배너입니다. 클릭하면 크게 보이고, 어떤 프로그램으로 작업했는지도 함께 볼 수 있어요.</p>
+
+                    <div class="banner-gallery" id="banner-gallery">
+                        <!-- TODO: 아래 placeholder-media를 실제 배너 이미지(<img>)로 교체하세요. 개수는 자유롭게 추가/삭제 가능합니다. -->
+                        <!-- TODO: data-title, data-tools 값을 실제 배너 정보로 교체하세요 (여러 프로그램은 쉼표로 구분) -->
+                        <button type="button" class="banner-item reveal-media" data-title="이벤트 배너 1" data-tools="Photoshop">
+                            <div class="placeholder-media"><span>배너 1<em>추후 교체</em></span></div>
+                            <span class="banner-item__hint" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 3H3v4M13 3h4v4M7 17H3v-4M13 17h4v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                        </button>
+                        <button type="button" class="banner-item reveal-media" data-title="이벤트 배너 2" data-tools="Photoshop, Illustrator">
+                            <div class="placeholder-media"><span>배너 2<em>추후 교체</em></span></div>
+                            <span class="banner-item__hint" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 3H3v4M13 3h4v4M7 17H3v-4M13 17h4v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                        </button>
+                        <button type="button" class="banner-item reveal-media" data-title="이벤트 배너 3" data-tools="Photoshop">
+                            <div class="placeholder-media"><span>배너 3<em>추후 교체</em></span></div>
+                            <span class="banner-item__hint" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 3H3v4M13 3h4v4M7 17H3v-4M13 17h4v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                        </button>
+                        <button type="button" class="banner-item reveal-media" data-title="이벤트 배너 4" data-tools="Photoshop">
+                            <div class="placeholder-media"><span>배너 4<em>추후 교체</em></span></div>
+                            <span class="banner-item__hint" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 3H3v4M13 3h4v4M7 17H3v-4M13 17h4v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                        </button>
+                        <button type="button" class="banner-item reveal-media" data-title="이벤트 배너 5" data-tools="Photoshop, Illustrator">
+                            <div class="placeholder-media"><span>배너 5<em>추후 교체</em></span></div>
+                            <span class="banner-item__hint" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 3H3v4M13 3h4v4M7 17H3v-4M13 17h4v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                        </button>
+                        <button type="button" class="banner-item reveal-media" data-title="이벤트 배너 6" data-tools="Photoshop">
+                            <div class="placeholder-media"><span>배너 6<em>추후 교체</em></span></div>
+                            <span class="banner-item__hint" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 3H3v4M13 3h4v4M7 17H3v-4M13 17h4v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="etc" id="etc">
+            <div class="section__inner">
+                <h2 class="section__title reveal">기타</h2>
+
+                <div class="work__group">
+                    <h3 class="subsection-label reveal">취미</h3>
+                    <p class="subsection-desc reveal">
+                        <!-- TODO: 취미 소개 문구로 교체하세요 -->
+                        사진 찍는 걸 좋아합니다. 화살표를 눌러 옆으로 넘겨보세요.
+                    </p>
+
+                    <div class="hobby-carousel">
+                        <button type="button" class="hobby-nav hobby-nav--prev" id="hobby-prev" aria-label="이전 사진">
+                            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+
+                        <div class="swiper hobby-swiper">
+                            <div class="swiper-wrapper">
+                                <!-- TODO: 아래 placeholder-media를 실제 취미 사진(<img>)으로 교체하세요. 슬라이드 개수는 자유롭게 추가/삭제 가능합니다. -->
+                                <div class="swiper-slide">
+                                    <div class="hobby-card">
+                                        <div class="hobby-card__frame">
+                                            <div class="placeholder-media"><span>취미 사진 1<em>추후 교체</em></span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="hobby-card">
+                                        <div class="hobby-card__frame">
+                                            <div class="placeholder-media"><span>취미 사진 2<em>추후 교체</em></span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="hobby-card">
+                                        <div class="hobby-card__frame">
+                                            <div class="placeholder-media"><span>취미 사진 3<em>추후 교체</em></span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="hobby-card">
+                                        <div class="hobby-card__frame">
+                                            <div class="placeholder-media"><span>취미 사진 4<em>추후 교체</em></span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="hobby-card">
+                                        <div class="hobby-card__frame">
+                                            <div class="placeholder-media"><span>취미 사진 5<em>추후 교체</em></span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="hobby-card">
+                                        <div class="hobby-card__frame">
+                                            <div class="placeholder-media"><span>취미 사진 6<em>추후 교체</em></span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="hobby-nav hobby-nav--next" id="hobby-next" aria-label="다음 사진">
+                            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M8 4L14 10L8 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="contact" id="contact">
+        <div class="section__inner contact__inner">
+            <h2 class="contact__headline reveal">함께 만들어요.</h2>
+            <a class="contact__email reveal" href="mailto:wonjonwink@gmail.com">wonjonwink@gmail.com</a>
+
+            <div class="contact__socials reveal">
+                <!-- TODO: 실제 GitHub 링크로 교체 -->
+                <a href="#" aria-label="GitHub">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.79-.25.79-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.77.12 3.06.74.8 1.19 1.83 1.19 3.09 0 4.43-2.7 5.4-5.27 5.69.42.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .3.21.66.8.55A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                    </svg>
                 </a>
             </div>
 
-            <div class="right_menu">
-
-                <div class="profile">
-                    <img src="img/header/profile.png" alt="프로필">
-                </div>
-    
-                <div class="navi">
-                    <img src="img/header/hambarbermenu.png" alt="햄버거 메뉴">
-                </div>
-
-            </div>
-
-            <div class="close">
-                <img src="img/header/menu_close.png" alt="메뉴닫기">
-            </div>
-
-            <div class="menubox">
-
-                <div class="menu">
-                    <ul>
-                        <li class="main_navi">
-    
-                            <a href="#">
-                                카테고리
-                            </a>
-                            
-                            <div class="submenu_navi">
-    
-                                <ul class="submenu">
-    
-                                    <li>
-                                        <a href="#">신제품</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">침대/매트리스</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">테이블/식탁/책상</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">소파</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">진열장/책장</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">의자</a>
-                                    </li>
-    
-                                </ul>
-    
-                            </div>
-
-                            <div class="image_preview">
-
-                                <div class="img">
-
-                                    <picture>
-                                        <source srcset="img/1024/menu/bed.png" media="(max-width: 1024px)">
-                                        <img src="img/menu/bed.png" alt="침대 이미지"/>
-                                    </picture>
-
-                                </div>
-
-                            </div>
-    
-                        </li>
-                        <!------------------------------------------->
-
-                        <li class="main_navi">
-    
-                            <a href="#">
-                                공간별 쇼핑
-                            </a>
-                            
-                            <div class="submenu_navi">
-    
-                                <ul class="submenu">
-    
-                                    <li>
-                                        <a href="#">침실</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">서재/오피스 공간</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">욕실/화장실</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">주방</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">거실</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#"></a>
-                                    </li>
-    
-                                </ul>
-    
-                            </div>
-
-                            <div class="image_preview">
-
-                                <div class="img">
-
-                                    <picture>
-                                        <source srcset="img/1024/menu/space.png" media="(max-width: 1024px)">
-                                        <img src="img/menu/space.png" alt="거실"/>
-                                    </picture>
-
-                                </div>
-
-                            </div>
-    
-                        </li>
-                        <!------------------------------------------->
-
-                        <li class="main_navi">
-    
-                            <a href="#">
-                                특별한 가격
-                            </a>
-                            
-                            <div class="submenu_navi">
-    
-                                <ul class="submenu">
-    
-                                    <li>
-                                        <a href="#">더 낮은 새로운 가격</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">이달의 IKEA Family 특별가</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">가장 낮은 가격</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">리퍼브 제품 특가</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">새로운 시작 10% 할인</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#"></a>
-                                    </li>
-    
-                                </ul>
-    
-                            </div>
-
-                            <div class="image_preview">
-
-                                <div class="img">
-
-                                    <picture>
-                                        <source srcset="img/1024/menu/sofa.png" media="(max-width: 1024px)">
-                                        <img src="img/menu/sofa.png" alt="침대 이미지"/>
-                                    </picture>
-
-                                </div>
-
-                            </div>
-    
-                        </li>
-                        <!------------------------------------------->
-
-                        <li class="main_navi">
-    
-                            <a href="#">
-                                캠페인
-                            </a>
-                            
-                            <div class="submenu_navi">
-    
-                                <ul class="submenu">
-    
-                                    <li>
-                                        <a href="#">[이케아 코리아 10주년] 나는 집과 열애중</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">[브랜드 캠페인] 집에서 시도하세요</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">세일 & 프로모션</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">매장 소식</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#"></a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#"></a>
-                                    </li>
-    
-                                </ul>
-    
-                            </div>
-
-                            <div class="image_preview">
-
-                                <div class="img">
-
-                                    <picture>
-                                        <source srcset="img/1024/menu/cam.png" media="(max-width: 1024px)">
-                                        <img src="img/menu/cam.png" alt="소파 이미지"/>
-                                    </picture>
-
-                                </div>
-
-                            </div>
-    
-                        </li>
-                        <!------------------------------------------->
-
-                        <li class="main_navi">
-    
-                            <a href="#">
-                                아이디어
-                            </a>
-                            
-                            <div class="submenu_navi">
-    
-                                <ul class="submenu">
-    
-                                    <li>
-                                        <a href="#">지속가능한 생활</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">더 나은 일상을 위한 수납</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">나만의 리추얼</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#">이웃집 집들이</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#"></a>
-                                    </li>
-
-                                    <li>
-                                        <a href="#"></a>
-                                    </li>
-    
-                                </ul>
-    
-                            </div>
-
-                            <div class="image_preview">
-                                
-                                <div class="img">
-
-                                    <picture>
-                                        <source srcset="img/1024/menu/idea.png" media="(max-width: 1024px)">
-                                        <img src="img/menu/idea.png" alt="아이디어 이미지"/>
-                                    </picture>
-
-                                </div>
-
-                            </div>
-    
-                        </li>
-                        <!------------------------------------------->
-                        
-                    </ul>
-                </div>
-
-            </div>
-
+            <p class="contact__copy">© 2026 Wonjun. All rights reserved.</p>
         </div>
-
-        <div class="main">
-
-            <div class="first">
-
-                <div class="first_txt">
-
-                    <div class="best">BEST</div>
-
-                    <div class="txt_box">
-
-                        <div class="smalltxt_top">Mid Century Naul Sofa</div>
-
-                        <div class="furniture_txt">FURNITURE</div>
-
-                        <div class="smalltxt_bottom">The Most Popular Sofa</div>
-
-                    </div>
-
-                </div>
-
-                <div class="sofa_txt">
-                    포근함이 느껴지는 쿠션감에 더해진 여유로운 사이즈. <br>
-                    오래 앉아있어도 지속되는 안락함과 편안함. 다채로운 컬러감과 유니크한 디자인의 <br>
-                    감각적인 1인 회전체어, 나울소파를 소개합니다.
-                </div>
-
-                <div class="first_img">
-
-                    <div class="first_img_main">
-
-                        <div class="img_main">
-                            <picture>
-                                <source srcset="img/500/first/chair.png" media="(max-width: 500px)">
-                                <source srcset="img/1024/first/chair.png" media="(max-width: 1024px)">
-                                <img src="img/first/chair.png" alt="너울소파 이미지"/>
-                            </picture>
-                        </div>
-
-                        <div class="more">
-                            
-                            <a href="#">
-
-                                <img src="img/first/box.png" alt="box">    
-
-                            </a>
-
-                            <div class="more_in">
-                                <div class="more_txt">
-                                    More
-                                </div>
-    
-                                <div class="more_arrow">
-                                    <img src="img/first/arrow.png" alt="arrow">
-                                </div>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <div class="first_poster">
-
-                        <div class="orange">
-                            <a href="#">
-
-                                <picture>
-                                    <source srcset="img/1024/first/naulsofaorage.png" media="(max-width: 1024px)">
-                                    <img src="img/first/naulsofaorage.png" alt="포스터 이미지"/>
-                                </picture>
-
-                            </a>
-                        </div>
-
-                        <div class="green">
-
-                            <a href="#">
-
-                                <picture>
-                                    <source srcset="img/500/first/greenporster.png" media="(max-width: 500px)">
-                                    <source srcset="img/1024/first/greenporster.png" media="(max-width: 1024px)">
-                                    <img src="img/first/greenporster.png" alt="포스터 이미지"/>
-                                </picture>
-
-                            </a>
-
-                            <div class="green_in">
-
-                                <div class="green_color">
-                                    <picture>
-                                        <source srcset="img/500/first/Ellipse.png" media="(max-width: 500px)">
-                                        <source srcset="img/1024/first/Ellipse.png" media="(max-width: 1024px)">
-                                        <img src="img/first/Ellipse.png" alt="포스터 이미지"/>
-                                    </picture>
-                                </div>
-    
-                                <div class="green_txt">Green Color</div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="second">
-
-                <div class="banner_1">
-
-                    <div class="banner_1_img">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                    </div>
-                    
-                </div>
-
-                <div class="second_slide">
-                    <div class="slidetitle">카테고리</div>
-
-                    <div class="categories">
-
-                        <button class="category_btn active" data-category="신제품">신제품</button>
-
-                        <button class="category_btn" data-category="침대/매트리스">침대/매트리스</button>
-                        
-                        <button class="category_btn" data-category="테이블/식탁/책상">테이블/식탁/책상</button>
-                        <button class="category_btn" data-category="소파">소파</button>
-
-                        <button class="category_btn" data-category="진열장/책장">진열장/책장</button>
-
-                        <button class="category_btn" data-category="의자">의자</button>
-
-                    </div>
-
-                    <div class="slider_container">
-
-                        <div class="slider slider1" data-category="신제품">
-
-                            <!-- 신제품 -->
-                            <div class="slide-item" data-category="신제품">
-                              <img src="img/second/new/new1.png" alt="신제품1">
-                              <span class="main_title">샌디 4인용 6인용 타원상판</span>
-                              <span class="sub_title">세린 세라믹 식탁 테이블 세트</span>
-                              <span class="price">262,200원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="신제품">
-                                <img src="img/second/new/new2.png" alt="신제품2">
-                                <span class="main_title">머쉬룸 장스탠드 조명</span>
-                                <span class="sub_title">스마트전구증정</span>
-                                <span class="price">129,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="신제품">
-                                <img src="img/second/new/new3.png" alt="신제품3">
-                                <span class="main_title">빈 아쿠아텍스 패브릭 호텔 침대프레임</span>
-                                <span class="sub_title">SS/Q/K/LK/CK</span>
-                                <span class="price">219,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="신제품">
-                                <img src="img/second/new/new4.png" alt="신제품4">
-                                <span class="main_title">홀리스 스윙 장스탠드 조명</span>
-                                <span class="sub_title">3colors</span>
-                                <span class="price">89,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="신제품">
-                                <img src="img/second/new/new5.png" alt="신제품5">
-                                <span class="main_title">미드센츄리모던 패브릭 카페의자</span>
-                                <span class="sub_title">3colors</span>
-                                <span class="price">53,900원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="신제품">
-                                <img src="img/second/new/new6.png" alt="신제품6">
-                                <span class="main_title">디스플레이 철제 선반 진열장 4단</span>
-                                <span class="sub_title">알렉사 레귤러</span>
-                                <span class="price">89,900원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="신제품">
-                                <img src="img/second/new/new7.png" alt="신제품7">
-                                <span class="main_title">스트라이프 차렵이불 침구세트</span>
-                                <span class="sub_title">5colors</span>
-                                <span class="price">39,700원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="신제품">
-                                <img src="img/second/new/new8.png" alt="신제품8">
-                                <span class="main_title">라운드 선반 사이드테이블 협탁</span>
-                                <span class="sub_title">수납 3단</span>
-                                <span class="price">149,000원</span>
-                            </div>
-
-                            
-                        </div>
-
-                        <div class="slider slider2" data-category="침대/매트리스">
-                            <!-- 침대/매트릭스 -->
-
-                            <div class="slide-item" data-category="침대/매트릭스">
-                                <img src="img/second/bed/bed1.png" alt="침대/매트릭스1">
-                                <span class="main_title">밀리노바 서랍수납 침대</span>
-                                <span class="sub_title">SS/Q (매트제외)_D</span>
-                                <span class="price">126,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="침대/매트릭스">
-                                <img src="img/second/bed/bed2.png" alt="침대/매트릭스2">
-                                <span class="main_title">밀리 침대 프레임  </span>
-                                <span class="sub_title">LED조명 화장대 벙커 길이조절</span>
-                                <span class="price">205,900원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="침대/매트릭스">
-                                <img src="img/second/bed/bed3.png" alt="침대/매트릭스3">
-                                <span class="main_title">빈 슬림형 침대프레임 </span>
-                                <span class="sub_title">패브릭/부클레</span>
-                                <span class="price">159,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="침대/매트릭스">
-                                <img src="img/second/bed/bed4.png" alt="침대/매트릭4">
-                                <span class="main_title">파인2 LED 멀티 서랍형 수납침대</span>
-                                <span class="sub_title">SS/Q</span>
-                                <span class="price">219,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="침대/매트릭스">
-                                <img src="img/second/bed/bed5.png" alt="침대/매트릭스5">
-                                <span class="main_title">리츠 3단 서랍 수납침대</span>
-                                <span class="sub_title">SS/Q</span>
-                                <span class="price">196,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="침대/매트릭스">
-                                <img src="img/second/bed/bed6.png" alt="침대/매트릭스6">
-                                <span class="main_title">RF 웨인스 리노 서랍 침대프레임</span>
-                                <span class="sub_title">SS/Q</span>
-                                <span class="price">149,900원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="침대/매트릭스">
-                                <img src="img/second/bed/bed7.png" alt="침대/매트릭스7">
-                                <span class="main_title">헤르만 4단 통서랍형 무헤드 수납침대</span>
-                                <span class="sub_title">협탁증정</span>
-                                <span class="price">229,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="침대/매트릭스">
-                                <img src="img/second/bed/bed8.png" alt="침대/매트릭8">
-                                <span class="main_title">파운드 파티션 빅 수납침대 확장형</span>
-                                <span class="sub_title">SS/Q</span>
-                                <span class="price">309,000원</span>
-                            </div>
-
-                        </div>
-
-                        <div class="slider slider3" data-category="테이블/식탁/책상">
-
-                            <div class="slide-item" data-category="테이블/식탁/책상">
-                                <img src="img/second/table/table1.png" alt="테이블/식탁/책상">
-                                <span class="main_title">발렌 2.0 미드센츄리 책상 테이블</span>
-                                <span class="sub_title">4size(3color)</span>
-                                <span class="price">83,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="테이블/식탁/책상">
-                                <img src="img/second/table/table2.png" alt="테이블/식탁/책상">
-                                <span class="main_title">강화유리 거실테이블</span>
-                                <span class="sub_title">타원형</span>
-                                <span class="price">48,500원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="테이블/식탁/책상">
-                                <img src="img/second/table/table3.png" alt="테이블/식탁/책상">
-                                <span class="main_title">LSM 05 소파테이블 거실 좌식</span>
-                                <span class="sub_title">5색/2size</span>
-                                <span class="price">88,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="테이블/식탁/책상">
-                                <img src="img/second/table/table4.png" alt="테이블/식탁/책상">
-                                <span class="main_title">유닛 1200 컴퓨터 책상 세트</span>
-                                <span class="sub_title">책상 데스크 포함</span>
-                                <span class="price">137,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="테이블/식탁/책상">
-                                <img src="img/second/table/table5.png" alt="테이블/식탁/책상">
-                                <span class="main_title">제로데스크 에보 테이블 컴퓨터 책상</span>
-                                <span class="sub_title">1000~2000size</span>
-                                <span class="price">145,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="테이블/식탁/책상">
-                                <img src="img/second/table/table6.png" alt="테이블/식탁/책상">
-                                <span class="main_title">라운드 좌식 접이식 거실테이블</span>
-                                <span class="sub_title">4colors/4size</span>
-                                <span class="price">19,900원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="테이블/식탁/책상">
-                                <img src="img/second/table/table7.png" alt="테이블/식탁/책상">
-                                <span class="main_title">파티션 E0 1200 컴퓨터 책상</span>
-                                <span class="sub_title">책장 (2단/4단)</span>
-                                <span class="price">179,000원</span>    
-                            </div>
-
-                            <div class="slide-item" data-category="테이블/식탁/책상">
-                                <img src="img/second/table/table8.png" alt="테이블/식탁/책상">
-                                <span class="main_title">뭉게구름 디자인 베이지 거실 소파 테이블 </span>
-                                <span class="sub_title">100/120cm</span>
-                                <span class="price">139,000원</span>
-                            </div>
-
-                        </div>
-
-                        <div class="slider slider4" data-category="소파">
-
-                            <div class="slide-item" data-category="소파">
-                                <img src="img/second/sopa/sopa1.png" alt="소파">
-                                <span class="main_title">바스토 4인용 아쿠아텍스 소파</span>
-                                <span class="sub_title">페브릭</span>
-                                <span class="price">489,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="소파">
-                                <img src="img/second/sopa/sopa2.png" alt="소파">
-                                <span class="main_title">이든 1인 소파 암체어</span>
-                                <span class="sub_title">부클레</span>
-                                <span class="price">189,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="소파">
-                                <img src="img/second/sopa/sopa3.png" alt="소파">
-                                <span class="main_title">좌식 쇼파베드 접이식 리클라이너 소파베드</span>
-                                <span class="sub_title">2colors 접이식 1인용침대</span>
-                                <span class="price">84,900원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="소파">
-                                <img src="img/second/sopa/sopa4.png" alt="소파">
-                                <span class="main_title">미드센추리 아쿠아텍스카우치형</span>
-                                <span class="sub_title">모듈형</span>
-                                <span class="price">249,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="소파">
-                                <img src="img/second/sopa/sopa5.png" alt="소파">
-                                <span class="main_title">기능성 3인용 라운지 패브릭소파</span>
-                                <span class="sub_title">모듈형</span>
-                                <span class="price">545,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="소파">
-                                <img src="img/second/sopa/sopa6.png" alt="소파">
-                                <span class="main_title">아쿠아텍스 기능성 패브릭소파 라운지</span>
-                                <span class="sub_title">모듈형</span>
-                                <span class="price">759,900원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="소파">
-                                <img src="img/second/sopa/sopa7.png" alt="소파">
-                                <span class="main_title">EKTORP 3인용 소파</span>
-                                <span class="sub_title">218x88</span>
-                                <span class="price">622,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="소파">
-                                <img src="img/second/sopa/sopa8.png" alt="소파">
-                                <span class="main_title">패브릭 4인용 쇼파+스툴세트</span>
-                                <span class="sub_title">조야원단 아쿠아텍스</span>
-                                <span class="price">339,000원</span>
-                            </div>
-
-                        </div>
-
-                        <div class="slider slider5" data-category="진열장/책장">
-
-                            <div class="slide-item" data-category="진열장/책장">
-                                <img src="img/second/bookcase/bookcase1.png" alt="진열장/책장">
-                                <span class="main_title">미드센츄리 월 캐비닛 벽 선반장 수납장</span>
-                                <span class="sub_title">4단 장식장</span>
-                                <span class="price">188,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="진열장/책장">
-                                <img src="img/second/bookcase/bookcase2.png" alt="진열장/책장">
-                                <span class="main_title">인테리어 수납 선반 파티션 다용도 책장</span>
-                                <span class="sub_title">5colors</span>
-                                <span class="price">99,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="진열장/책장">
-                                <img src="img/second/bookcase/bookcase3.png" alt="진열장/책장">
-                                <span class="main_title">2단 선반 책장 </span>
-                                <span class="sub_title">1200cm</span>
-                                <span class="price">104,900원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="진열장/책장">
-                                <img src="img/second/bookcase/bookcase4.png" alt="진열장/책장">
-                                <span class="main_title">인테리어 사다리 선반 북타워 매거진랙 6단</span>
-                                <span class="sub_title">2colors</span>
-                                <span class="price">25,800원</span>
-    
-                            </div>
-
-                            <div class="slide-item" data-category="진열장/책장">
-                                <img src="img/second/bookcase/bookcase5.png" alt="진열장/책장">
-                                <span class="main_title">미니 매거진랙/철재 책꽂이 3단</span>
-                                <span class="sub_title">2colors</span>
-                                <span class="price">25,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="진열장/책장">
-                                <img src="img/second/bookcase/bookcase6.png" alt="진열장/책장">
-                                <span class="main_title">철제 책장 사각 3단 낮은책장</span>
-                                <span class="sub_title">10colors</span>
-                                <span class="price">75,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="진열장/책장">
-                                <img src="img/second/bookcase/bookcase7.png" alt="진열장/책장">
-                                <span class="main_title">아크릴 투명케이스 책 정리함 전시장</span>
-                                <span class="sub_title">무타공</span>
-                                <span class="price">12,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="진열장/책장">
-                                <img src="img/second/bookcase/bookcase8.png" alt="진열장/책장">
-                                <span class="main_title">각도조절 스탠딩 북선반 북스탠드 정리선반</span>
-                                <span class="sub_title">2colors</span>
-                                <span class="price">22,000원</span>
-                            </div>
-
-                        </div>
-
-                        <div class="slider slider6" data-category="의자">
-
-                            <div class="slide-item" data-category="진열장/책장">
-                                <img src="img/second/chair/chair1.png" alt="의자">
-                                <span class="main_title">바인 철제 스툴</span>
-                                <span class="sub_title">5colors</span>
-                                <span class="price">18,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="진열장/책장">
-                                <img src="img/second/chair/chair2.png" alt="의자">
-                                <span class="main_title">미드센추리 비스켓 쿠션체어 컴퓨터의자</span>
-                                <span class="sub_title">5colors</span>
-                                <span class="price">99,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="진열장/책장">
-                                <img src="img/second/chair/chair3.png" alt="의자">
-                                <span class="main_title">원형미니스툴 인테리어의자</span>
-                                <span class="sub_title">2colors</span>
-                                <span class="price">22,900원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="진열장/책장">
-                                <img src="img/second/chair/chair4.png" alt="의자">
-                                <span class="main_title">듀코 철제 스툴</span>
-                                <span class="sub_title">7colors</span>
-                                <span class="price">11,800원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="진열장/책장">
-                                <img src="img/second/chair/chair5.png" alt="의자">
-                                <span class="main_title">원목 디자인 실버 스틸 체어</span>
-                                <span class="sub_title">7colors</span>
-                                <span class="price">25,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="진열장/책장">
-                                <img src="img/second/chair/chair6.png" alt="의자">
-                                <span class="main_title">펄쉘 빈백 1인소파 안락의자 스툴 세트</span>
-                                <span class="sub_title">5colors</span>
-                                <span class="price">125,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="진열장/책장">
-                                <img src="img/second/chair/chair7.png" alt="의자">
-                                <span class="main_title">지클린 패브릭 회전 쇼파 안락 의자</span>
-                                <span class="sub_title">3colors</span>
-                                <span class="price">118,000원</span>
-                            </div>
-
-                            <div class="slide-item" data-category="진열장/책장">
-                                <img src="img/second/chair/chair8.png" alt="의자">
-                                <span class="main_title">보조 화장대의자 부클레 디자인 체어 의자</span>
-                                <span class="sub_title">2colors</span>
-                                <span class="price">29,300원</span>
-                            </div>
-
-                        </div>
-                        
-                        <!-- 슬라이드 진행 바 -->
-                        <div class="range_slider_bar">
-                            <div class="slider_bar">
-
-                                <input type="range" id="input" min="0" max="1" value="0"/>
-
-                            </div>
-                        </div>
-
-                        <div class="seeall">
-                            See All
-                            <img src="img/second/arrowblac.png" alt="화살표">
-                        </div>
-                        
-                    </div>
-
-                    <div class="gird_container">
-
-                        <div class="gird gird1" data-category="신제품">
-
-                            <!-- 신제품 -->
-                            <div class="gird-item" data-category="신제품">
-                              <img src="img/second/new/new1.png" alt="신제품1">
-                              <span class="main_title">샌디 4인용 6인용 타원상판</span>
-                              <span class="sub_title">세린 세라믹 식탁 테이블 세트</span>
-                              <span class="price">262,200원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="신제품">
-                                <img src="img/second/new/new2.png" alt="신제품2">
-                                <span class="main_title">머쉬룸 장스탠드 조명</span>
-                                <span class="sub_title">스마트전구증정</span>
-                                <span class="price">129,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="신제품">
-                                <img src="img/second/new/new3.png" alt="신제품3">
-                                <span class="main_title">빈 아쿠아텍스 패브릭 호텔 침대프레임</span>
-                                <span class="sub_title">SS/Q/K/LK/CK</span>
-                                <span class="price">219,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="신제품">
-                                <img src="img/second/new/new4.png" alt="신제품4">
-                                <span class="main_title">홀리스 스윙 장스탠드 조명</span>
-                                <span class="sub_title">3colors</span>
-                                <span class="price">89,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="신제품">
-                                <img src="img/second/new/new5.png" alt="신제품5">
-                                <span class="main_title">미드센츄리모던 패브릭 카페의자</span>
-                                <span class="sub_title">3colors</span>
-                                <span class="price">53,900원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="신제품">
-                                <img src="img/second/new/new6.png" alt="신제품6">
-                                <span class="main_title">디스플레이 철제 선반 진열장 4단</span>
-                                <span class="sub_title">알렉사 레귤러</span>
-                                <span class="price">89,900원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="신제품">
-                                <img src="img/second/new/new7.png" alt="신제품7">
-                                <span class="main_title">스트라이프 차렵이불 침구세트</span>
-                                <span class="sub_title">5colors</span>
-                                <span class="price">39,700원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="신제품">
-                                <img src="img/second/new/new8.png" alt="신제품8">
-                                <span class="main_title">라운드 선반 사이드테이블 협탁</span>
-                                <span class="sub_title">수납 3단</span>
-                                <span class="price">149,000원</span>
-                            </div>
-
-                            
-                        </div>
-
-                        <div class="gird gird2" data-category="침대/매트리스">
-                            <!-- 침대/매트릭스 -->
-
-                            <div class="gird-item" data-category="침대/매트릭스">
-                                <img src="img/second/bed/bed1.png" alt="침대/매트릭스1">
-                                <span class="main_title">밀리노바 서랍수납 침대</span>
-                                <span class="sub_title">SS/Q (매트제외)_D</span>
-                                <span class="price">126,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="침대/매트릭스">
-                                <img src="img/second/bed/bed2.png" alt="침대/매트릭스2">
-                                <span class="main_title">밀리 침대 프레임  </span>
-                                <span class="sub_title">LED조명 화장대 벙커 길이조절</span>
-                                <span class="price">205,900원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="침대/매트릭스">
-                                <img src="img/second/bed/bed3.png" alt="침대/매트릭스3">
-                                <span class="main_title">빈 슬림형 침대프레임 </span>
-                                <span class="sub_title">패브릭/부클레</span>
-                                <span class="price">159,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="침대/매트릭스">
-                                <img src="img/second/bed/bed4.png" alt="침대/매트릭4">
-                                <span class="main_title">파인2 LED 멀티 서랍형 수납침대</span>
-                                <span class="sub_title">SS/Q</span>
-                                <span class="price">219,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="침대/매트릭스">
-                                <img src="img/second/bed/bed5.png" alt="침대/매트릭스5">
-                                <span class="main_title">리츠 3단 서랍 수납침대</span>
-                                <span class="sub_title">SS/Q</span>
-                                <span class="price">196,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="침대/매트릭스">
-                                <img src="img/second/bed/bed6.png" alt="침대/매트릭스6">
-                                <span class="main_title">RF 웨인스 리노 서랍 침대프레임</span>
-                                <span class="sub_title">SS/Q</span>
-                                <span class="price">149,900원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="침대/매트릭스">
-                                <img src="img/second/bed/bed7.png" alt="침대/매트릭스7">
-                                <span class="main_title">헤르만 4단 통서랍형 무헤드 수납침대</span>
-                                <span class="sub_title">협탁증정</span>
-                                <span class="price">229,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="침대/매트릭스">
-                                <img src="img/second/bed/bed8.png" alt="침대/매트릭8">
-                                <span class="main_title">파운드 파티션 빅 수납침대 확장형</span>
-                                <span class="sub_title">SS/Q</span>
-                                <span class="price">309,000원</span>
-                            </div>
-
-                        </div>
-
-                        <div class="gird gird3" data-category="테이블/식탁/책상">
-
-                            <div class="gird-item" data-category="테이블/식탁/책상">
-                                <img src="img/second/table/table1.png" alt="테이블/식탁/책상">
-                                <span class="main_title">발렌 2.0 미드센츄리 책상 테이블</span>
-                                <span class="sub_title">4size(3color)</span>
-                                <span class="price">83,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="테이블/식탁/책상">
-                                <img src="img/second/table/table2.png" alt="테이블/식탁/책상">
-                                <span class="main_title">강화유리 거실테이블</span>
-                                <span class="sub_title">타원형</span>
-                                <span class="price">48,500원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="테이블/식탁/책상">
-                                <img src="img/second/table/table3.png" alt="테이블/식탁/책상">
-                                <span class="main_title">LSM 05 소파테이블 거실 좌식</span>
-                                <span class="sub_title">5색/2size</span>
-                                <span class="price">88,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="테이블/식탁/책상">
-                                <img src="img/second/table/table4.png" alt="테이블/식탁/책상">
-                                <span class="main_title">유닛 1200 컴퓨터 책상 세트</span>
-                                <span class="sub_title">책상 데스크 포함</span>
-                                <span class="price">137,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="테이블/식탁/책상">
-                                <img src="img/second/table/table5.png" alt="테이블/식탁/책상">
-                                <span class="main_title">제로데스크 에보 테이블 컴퓨터 책상</span>
-                                <span class="sub_title">1000~2000size</span>
-                                <span class="price">145,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="테이블/식탁/책상">
-                                <img src="img/second/table/table6.png" alt="테이블/식탁/책상">
-                                <span class="main_title">라운드 좌식 접이식 거실테이블</span>
-                                <span class="sub_title">4colors/4size</span>
-                                <span class="price">19,900원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="테이블/식탁/책상">
-                                <img src="img/second/table/table7.png" alt="테이블/식탁/책상">
-                                <span class="main_title">파티션 E0 1200 컴퓨터 책상</span>
-                                <span class="sub_title">책장 (2단/4단)</span>
-                                <span class="price">179,000원</span>    
-                            </div>
-
-                            <div class="gird-item" data-category="테이블/식탁/책상">
-                                <img src="img/second/table/table8.png" alt="테이블/식탁/책상">
-                                <span class="main_title">뭉게구름 디자인 베이지 거실 소파 테이블 </span>
-                                <span class="sub_title">100/120cm</span>
-                                <span class="price">139,000원</span>
-                            </div>
-
-                        </div>
-
-                        <div class="gird gird4" data-category="소파">
-
-                            <div class="gird-item" data-category="소파">
-                                <img src="img/second/sopa/sopa1.png" alt="소파">
-                                <span class="main_title">바스토 4인용 아쿠아텍스 소파</span>
-                                <span class="sub_title">페브릭</span>
-                                <span class="price">489,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="소파">
-                                <img src="img/second/sopa/sopa2.png" alt="소파">
-                                <span class="main_title">이든 1인 소파 암체어</span>
-                                <span class="sub_title">부클레</span>
-                                <span class="price">189,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="소파">
-                                <img src="img/second/sopa/sopa3.png" alt="소파">
-                                <span class="main_title">좌식 쇼파베드 접이식 리클라이너 소파베드</span>
-                                <span class="sub_title">2colors 접이식 1인용침대</span>
-                                <span class="price">84,900원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="소파">
-                                <img src="img/second/sopa/sopa4.png" alt="소파">
-                                <span class="main_title">미드센추리 아쿠아텍스카우치형</span>
-                                <span class="sub_title">모듈형</span>
-                                <span class="price">249,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="소파">
-                                <img src="img/second/sopa/sopa5.png" alt="소파">
-                                <span class="main_title">기능성 3인용 라운지 패브릭소파</span>
-                                <span class="sub_title">모듈형</span>
-                                <span class="price">545,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="소파">
-                                <img src="img/second/sopa/sopa6.png" alt="소파">
-                                <span class="main_title">아쿠아텍스 기능성 패브릭소파 라운지</span>
-                                <span class="sub_title">모듈형</span>
-                                <span class="price">759,900원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="소파">
-                                <img src="img/second/sopa/sopa7.png" alt="소파">
-                                <span class="main_title">EKTORP 3인용 소파</span>
-                                <span class="sub_title">218x88</span>
-                                <span class="price">622,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="소파">
-                                <img src="img/second/sopa/sopa8.png" alt="소파">
-                                <span class="main_title">패브릭 4인용 쇼파+스툴세트</span>
-                                <span class="sub_title">조야원단 아쿠아텍스</span>
-                                <span class="price">339,000원</span>
-                            </div>
-
-                        </div>
-
-                        <div class="gird gird5" data-category="진열장/책장">
-
-                            <div class="gird-item" data-category="진열장/책장">
-                                <img src="img/second/bookcase/bookcase1.png" alt="진열장/책장">
-                                <span class="main_title">미드센츄리 월 캐비닛 벽 선반장 수납장</span>
-                                <span class="sub_title">4단 장식장</span>
-                                <span class="price">188,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="진열장/책장">
-                                <img src="img/second/bookcase/bookcase2.png" alt="진열장/책장">
-                                <span class="main_title">인테리어 수납 선반 파티션 다용도 책장</span>
-                                <span class="sub_title">5colors</span>
-                                <span class="price">99,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="진열장/책장">
-                                <img src="img/second/bookcase/bookcase3.png" alt="진열장/책장">
-                                <span class="main_title">2단 선반 책장 </span>
-                                <span class="sub_title">1200cm</span>
-                                <span class="price">104,900원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="진열장/책장">
-                                <img src="img/second/bookcase/bookcase4.png" alt="진열장/책장">
-                                <span class="main_title">인테리어 사다리 선반 북타워 매거진랙 6단</span>
-                                <span class="sub_title">2colors</span>
-                                <span class="price">25,800원</span>
-    
-                            </div>
-
-                            <div class="gird-item" data-category="진열장/책장">
-                                <img src="img/second/bookcase/bookcase5.png" alt="진열장/책장">
-                                <span class="main_title">미니 매거진랙/철재 책꽂이 3단</span>
-                                <span class="sub_title">2colors</span>
-                                <span class="price">25,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="진열장/책장">
-                                <img src="img/second/bookcase/bookcase6.png" alt="진열장/책장">
-                                <span class="main_title">철제 책장 사각 3단 낮은책장</span>
-                                <span class="sub_title">10colors</span>
-                                <span class="price">75,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="진열장/책장">
-                                <img src="img/second/bookcase/bookcase7.png" alt="진열장/책장">
-                                <span class="main_title">아크릴 투명케이스 책 정리함 전시장</span>
-                                <span class="sub_title">무타공</span>
-                                <span class="price">12,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="진열장/책장">
-                                <img src="img/second/bookcase/bookcase8.png" alt="진열장/책장">
-                                <span class="main_title">각도조절 스탠딩 북선반 북스탠드 정리선반</span>
-                                <span class="sub_title">2colors</span>
-                                <span class="price">22,000원</span>
-                            </div>
-
-                        </div>
-
-                        <div class="gird gird6" data-category="의자">
-
-                            <div class="gird-item" data-category="진열장/책장">
-                                <img src="img/second/chair/chair1.png" alt="의자">
-                                <span class="main_title">바인 철제 스툴</span>
-                                <span class="sub_title">5colors</span>
-                                <span class="price">18,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="진열장/책장">
-                                <img src="img/second/chair/chair2.png" alt="의자">
-                                <span class="main_title">미드센추리 비스켓 쿠션체어 컴퓨터의자</span>
-                                <span class="sub_title">5colors</span>
-                                <span class="price">99,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="진열장/책장">
-                                <img src="img/second/chair/chair3.png" alt="의자">
-                                <span class="main_title">원형미니스툴 인테리어의자</span>
-                                <span class="sub_title">2colors</span>
-                                <span class="price">22,900원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="진열장/책장">
-                                <img src="img/second/chair/chair4.png" alt="의자">
-                                <span class="main_title">듀코 철제 스툴</span>
-                                <span class="sub_title">7colors</span>
-                                <span class="price">11,800원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="진열장/책장">
-                                <img src="img/second/chair/chair5.png" alt="의자">
-                                <span class="main_title">원목 디자인 실버 스틸 체어</span>
-                                <span class="sub_title">7colors</span>
-                                <span class="price">25,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="진열장/책장">
-                                <img src="img/second/chair/chair6.png" alt="의자">
-                                <span class="main_title">펄쉘 빈백 1인소파 안락의자 스툴 발쿠션 세트</span>
-                                <span class="sub_title">5colors</span>
-                                <span class="price">125,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="진열장/책장">
-                                <img src="img/second/chair/chair7.png" alt="의자">
-                                <span class="main_title">지클린 패브릭 회전 쇼파 안락 의자</span>
-                                <span class="sub_title">3colors</span>
-                                <span class="price">118,000원</span>
-                            </div>
-
-                            <div class="gird-item" data-category="진열장/책장">
-                                <img src="img/second/chair/chair8.png" alt="의자">
-                                <span class="main_title">보조 화장대의자 부클레 디자인 체어 의자</span>
-                                <span class="sub_title">2colors</span>
-                                <span class="price">29,300원</span>
-                            </div>
-
-                        </div>
-
-                        <div class="range_slider_bar">
-                            <div class="slider_bar">
-
-                                <input type="range" id="input2" min="0" max="1" value="0"/>
-
-                            </div>
-                        </div>
-
-                        <div class="seeall">
-                            See All
-                            <img src="img/second/arrowblac.png" alt="화살표">
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="third">
-
-                <div class="banner_2">
-
-                    <div class="banner_2_img">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                    </div>
-                </div>
-
-                <div class="banner_3">
-
-                    <div class="banner_3_img">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                        <img src="img/second/ikeamain_logo.png" alt="로고">
-                    </div>
-                </div>
-
-                <div class="third_title"> 공간별 쇼핑하기 </div>
-
-                <div class="isometric">
-
-                    <div class="isometric_img">
-                        <picture>
-                            <source srcset="img/500/third/isometric.png" media="(max-width: 500px)">
-                            <source srcset="img/1024/third/isometric.png" media="(max-width: 1024px)">
-                            <img src="img/third/isometric.png" alt="아이소메트릭 이미지"/>
-                        </picture>
-                    </div>
-
-                </div>
-
-                <div class="cross">
-
-                    <img class="cross1" src="img/third/cross1.png" alt="십자가">
-
-                    <img class="cross2" src="img/third/cross1.png" alt="십자가">
-
-                    <img class="cross3" src="img/third/cross1.png" alt="십자가">
-
-                    <img class="cross4" src="img/third/cross1.png" alt="십자가">
-
-                    <img class="cross5" src="img/third/cross1.png" alt="십자가">
-
-                </div>
-
-                <div class="room">
-
-                    <div class="bed">
-                        <picture>
-                            <source srcset="img/1024/third/room/bed.png" media="(max-width: 1024px)">
-                            <img src="img/third/room/bed.png" alt="침실 이미지"/>
-                        </picture>
-
-                        <span>침실</span>
-
-                    </div>
-
-                    <div class="office">
-                        <picture>
-                            <source srcset="img/1024/third/room/office.png" media="(max-width: 1024px)">
-                            <img src="img/third/room/office.png" alt="사무공간 이미지"/>
-                        </picture>
-
-                        <span>서재/오피스공간</span>
-                    </div>
-
-                    <div class="toilet">
-                        <picture>
-                            <source srcset="img/1024/third/room/toilet.png" media="(max-width: 1024px)">
-                            <img src="img/third/room/toilet.png" alt="화장실 이미지"/>
-                        </picture>
-
-                        <span>화장실</span>
-                    </div>
-
-                    <div class="kitchen">
-                        <picture>
-                            <source srcset="img/1024/third/room/room4.png" media="(max-width: 1024px)">
-                            <img src="img/third/room/kitchen.png" alt="부엌 이미지"/>
-                        </picture>
-
-                        <span>부엌</span>
-                    </div>
-
-                    <div class="livingroom">
-                        <picture>
-                            <source srcset="img/1024/third/room/livingroom.png" media="(max-width: 1024px)">
-                            <img src="img/third/room/livingroom.png" alt="거실 이미지"/>
-                        </picture>
-
-                        <span>거실</span>
-                    </div>
-
-                </div>
-
-                <div class="room_500">
-
-
-                    <div class="bed_500">
-
-                        <img src="img/500/third/room/bed.png" alt="침실">
-
-                        <span>침실</span>
-
-                    </div>
-
-                    <div class="office_500">
-                        
-                        <img src="img/500/third/room/office.png" alt="서재">
-
-                        <span>서재/오피스공간</span>
-                    </div>
-
-                    <div class="toilet_500">
-
-                        <img src="img/500/third/room/toilet.png" alt="화장실">
-
-                        <span>화장실</span>
-                    </div>
-
-                    <div class="kitchen_500">
-                      
-                        <img src="img/500/third/room/kitchen.png" alt="부엌">
-
-                        <span>부엌</span>
-                    </div>
-
-                    <div class="livingroom_500">
-                   
-                        <img src="img/500/third/room/livingroom.png" alt="거실">
-
-                        <span>거실</span>
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="four">
-
-               <div class="title_four">
-                    <span class="maintitle">
-                        싱글ON집들이 : Ep.01 with 그래쓰
-                    </span>
-
-                    <span class="subtitle">
-                        나 답게 사는 삶의 모습, 싱글 라이프가 궁금하지 않으신가요? <br>
-                        다양한 모습으로 혼자 사는 사람들과 그들의 공간에 대해 싱글ON집들이가 소개해 드립니다. <br>
-                        첫 번째 싱글ON집들이, 크리에이터 그래쓰(@kim.asha.1)님과 함께합니다!
-                    </span>
-               </div>
-
-                <div class="fourvideo">
-                    <video src="img/video/four/four1.mp4" controls loop muted autoplay></video>
-                </div>
-
-                <div class="furniture_sopa">
-
-                    <div class="sopa">
-                        <picture>
-                            <source srcset="img/500/four/sopa.png" media="(max-width: 500px)">
-                            <source srcset="img/1024/four/sopa.png" media="(max-width: 1024px)">
-                            <img src="img/four/sopa.png" alt="소파 이미지"/>
-                        </picture>
-                    </div>
-
-                </div>
-
-                <div class="img1">
-                    <div class="house1">
-                        <picture>
-                            <source srcset="img/500/four/house1.png" media="(max-width: 500px)">
-                            <source srcset="img/1024/four/house1.png" media="(max-width: 1024px)">
-                            <img src="img/four/house1.png" alt="이미지1"/>
-                        </picture>
-                    </div>
-                </div>
-
-                <div class="txt1">
-                    <span class="main_txt">❝ 직접 세우는 인테리어 철학 ❞</span>
-                    <span class="sub_txt">저는 ‘유행에 휩쓸리지 말자’ 라는 철학이 있어요. <br>
-                        센스를 잃지 않기 위해 많은 것을 보고 느끼는 노력하는 편이에요.</span>
-                </div>
-
-                <div class="img2">
-                    <div class="house2">
-                        <picture>
-                            <source srcset="img/500/four/house2.png" media="(max-width: 500px)">
-                            <source srcset="img/1024/four/house2.png" media="(max-width: 1024px)">
-                            <img src="img/four/house2.png" alt="이미지1"/>
-                        </picture>
-                    </div>
-
-                    <div class="sopa_more">
-                        <a href="#"><img src="img/third/cross1.png" alt="십자가"></a>
-                    </div>
-
-                    <div class="sopa_box">
-                    
-                        <div class="sopa_more_box">
-                            <svg class="more_line1" width="14" height="24" viewBox="0 0 14 24" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path d="M1.93933 11.6064L12.5459 0.999844" stroke="black" stroke-width="2" stroke-linecap="round" />
-                                <path d="M2 11.667L12.6066 22.2736" stroke="black" stroke-width="2" stroke-linecap="round" />
-                            </svg>
-                    
-                            <svg class="more_line2" width="1" height="119" viewBox="0 0 1 119" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <line x1="0.5" y1="2.18557e-08" x2="0.499995" y2="119" stroke="black" stroke-opacity="0.2" />
-                            </svg>
-                    
-                            <div class="sopa_more_box_txt">
-                                <span class="box_txt1">EKTORP 엑토르프 시리즈</span>
-                                <span class="box_txt2">클래식한 디자인 <br>
-                                    두툼하고 안락한 쿠션
-                                </span>
-                                <span class="box_txt3">499,000원</span>
-                            </div>
-                    
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="txt2">
-                    이사하면서 인테리어에 변화를 줄 수 있었는데요. <br>
-                    이번 인테리어는 영상과 이미지를 보고 정리하며 영감을 받았습니다. <br>
-                    그동안의 지내온 추억들을 한눈에 볼 수 있는 사진이나 좋아하는 디자인, 색감이 들어간 물건으로 꾸며 힙한 분위기를 완성했습니다!
-                </div>
-
-                <div class="img3">
-                    <div class="house3">
-                        <picture>
-                            <source srcset="img/500/four/house3.png" media="(max-width: 500px)">
-                            <source srcset="img/1024/four/house3.png" media="(max-width: 1024px)">
-                            <img src="img/four/house3.png" alt="이미지3"/>
-                        </picture>
-                    </div>
-                </div>
-
-                <div class="img4">
-                    <div class="house4">
-                        <picture>
-                            <source srcset="img/500/four/house4.png" media="(max-width: 500px)">
-                            <source srcset="img/1024/four/house4.png" media="(max-width: 1024px)">
-                            <img src="img/four/house4.png" alt="이미지4"/>
-                        </picture>
-                    </div>
-                </div>
-
-                <div class="furniture_chair">
-
-                    <picture>
-                        <source srcset="img/500/four/chair.png" media="(max-width: 500px)">
-                        <source srcset="img/1024/four/chair.png" media="(max-width: 1024px)">
-                        <img src="img/four/chair.png" alt="의자"/>
-                    </picture>
-
-                </div>
-
-                <div class="furniture_doll">
-
-                    <picture>
-                        <source srcset="img/500/four/doll.png" media="(max-width: 500px)">
-                        <source srcset="img/1024/four/doll.png" media="(max-width: 1024px)">
-                        <img src="img/four/doll.png" alt="인형"/>
-                    </picture>
-
-                </div>
-
-                <div class="img5">
-
-                    <div class="house5">
-                        <picture>
-                            <source srcset="img/500/four/house5.png" media="(max-width: 500px)">
-                            <source srcset="img/1024/four/house5.png" media="(max-width: 1024px)">
-                            <img src="img/four/house5.png" alt="이미지5"/>
-                        </picture>
-                    </div>
-
-                    <div class="stand_more">
-                        <a href="#"><img src="img/third/cross1.png" alt="십자가"></a>
-                    </div>
-
-                    <div class="stand_box">
-                    
-                        <div class="stand_more_box">
-                            <svg class="more_line3" width="14" height="24" viewBox="0 0 14 24" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path d="M1.93933 11.6064L12.5459 0.999844" stroke="black" stroke-width="2" stroke-linecap="round" />
-                                <path d="M2 11.667L12.6066 22.2736" stroke="black" stroke-width="2" stroke-linecap="round" />
-                            </svg>
-                    
-                            <svg class="more_line4" width="1" height="119" viewBox="0 0 1 119" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <line x1="0.5" y1="2.18557e-08" x2="0.499995" y2="119" stroke="black" stroke-opacity="0.2" />
-                            </svg>
-                    
-                            <div class="stand_more_box_txt">
-                                <span class="box_txt4">ISJAKT 이샥트</span>
-                                <span class="box_txt5">LED상향식플로어스탠드/독서등
-                                </span>
-                                <span class="box_txt6">149,000원</span>
-                            </div>
-                    
-                        </div>
-                    </div>
-
-
-                </div>
-
-                <div class="img6">
-                    <div class="house6">
-                        <picture>
-                            <source srcset="img/500/four/house6.png" media="(max-width: 500px)">
-                            <source srcset="img/1024/four/house6.png" media="(max-width: 1024px)">
-                            <img src="img/four/house6.png" alt="이미지6"/>
-                        </picture>
-                    </div>
-                </div>
-
-                <div class="furniture_stand">
-
-                    <picture>
-                        <source srcset="img/500/four/stand.png" media="(max-width: 500px)">
-                        <source srcset="img/1024/four/stand.png" media="(max-width: 1024px)">
-                        <img src="img/four/stand.png" alt="스탠드"/>
-                    </picture>
-
-                </div>
-
-                <div class="furniture_yellowsopa2">
-
-                    <picture>
-                        <source srcset="img/500/four/yellowsopa2.png" media="(max-width: 500px)">
-                        <source srcset="img/1024/four/yellowsopa2.png" media="(max-width: 1024px)">
-                        <img src="img/four/yellowsopa2.png" alt="yellowsopa2"/>
-                    </picture>
-
-                </div>
-
-                <div class="img7">
-                    <div class="house7">
-                        <picture>
-                            <source srcset="img/500/four/house7.png" media="(max-width: 500px)">
-                            <source srcset="img/1024/four/house7.png" media="(max-width: 1024px)">
-                            <img src="img/four/house7.png" alt="이미지7"/>
-                        </picture>
-                    </div>
-                </div>
-
-                <div class="img8">
-                    <div class="house8">
-                        <picture>
-                            <source srcset="img/500/four/house8.png" media="(max-width: 500px)">
-                            <source srcset="img/1024/four/house8.png" media="(max-width: 1024px)">
-                            <img src="img/four/house8.png" alt="이미지8"/>
-                        </picture>
-                    </div>
-                </div>
-
-                <div class="furniture_table">
-
-                    <picture>
-                        <source srcset="img/500/four/table.png" media="(max-width: 500px)">
-                        <source srcset="img/1024/four/table.png" media="(max-width: 1024px)">
-                        <img src="img/four/table.png" alt="table"/>
-                    </picture>
-
-                </div>
-
-                <div class="img9">
-                    <div class="house9">
-                        <picture>
-                            <source srcset="img/500/four/house9.png" media="(max-width: 500px)">
-                            <source srcset="img/1024/four/house9.png" media="(max-width: 1024px)">
-                            <img src="img/four/house9.png" alt="이미지9"/>
-                        </picture>
-                    </div>
-
-                    <div class="table_more">
-                        <a href="#"><img src="img/third/cross1.png" alt="십자가"></a>
-                    </div>
-
-                    <div class="table_box">
-                    
-                        <div class="table_more_box">
-                            <svg class="more_line5" width="14" height="24" viewBox="0 0 14 24" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path d="M1.93933 11.6064L12.5459 0.999844" stroke="black" stroke-width="2" stroke-linecap="round" />
-                                <path d="M2 11.667L12.6066 22.2736" stroke="black" stroke-width="2" stroke-linecap="round" />
-                            </svg>
-                    
-                            <svg class="more_line6" width="1" height="119" viewBox="0 0 1 119" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <line x1="0.5" y1="2.18557e-08" x2="0.499995" y2="119" stroke="black" stroke-opacity="0.2" />
-                            </svg>
-                    
-                            <div class="table_more_box_txt">
-                                <span class="box_txt7">NORDEN 노르덴</span>
-                                <span class="box_txt8">게이트레그 테이블
-                                </span>
-                                <span class="box_txt9">268,000원</span>
-                            </div>
-                    
-                        </div>
-                    </div>
-                </div>
-
-                <div class="txt3">
-                    지금은 NORDEN 노르덴 테이블에 정착했어요. <br>
-                    테이블 수납 서랍이 많고 깊어서, 혼자 사는 공간을 효율적으로 활용할 수 있는 제품이에요.
-                </div>
-
-                <div class="img10">
-                    <div class="house10">
-                        <picture>
-                            <source srcset="img/500/four/house10.png" media="(max-width: 500px)">
-                            <source srcset="img/1024/four/house10.png" media="(max-width: 1024px)">
-                            <img src="img/four/house10.png" alt="이미지10"/>
-                        </picture>
-                    </div>
-                </div>
-
-                <div class="txt4">
-                    내가 가장 ‘나’일 수 있는 공간에서의 싱글 라이프, <br>
-                    앞으로도 이케아가 응원하겠습니다!
-                </div>
-
-
-            </div>
-
-            <div class="five">
-                <div class="five_warp">
-
-                    <div class="five_video">
-
-                       <div class="main_video">
-                            <video controls loop muted autoplay>
-                                <source src="img/video/five/five_main.mp4" type="video/mp4">
-                            </video>
-                       </div>
-
-                       <div class="sub_video">
-                            <video controls loop muted autoplay>
-                                <source src="img/video/five/five_sub.mp4" type="video/mp4">
-                            </video>
-                       </div>
-
-                    </div>
-
-                    <div class="five_page2">
-                        <div class="five_img">
-
-                            <div class="five_img1">
-                                <picture>
-                                    <source srcset="img/500/five/game1.png" media="(max-width: 500px)">
-                                    <source srcset="img/1024/five/game1.png" media="(max-width: 1024px)">
-                                    <img src="img/five/game1.png" alt="이미지1"/>
-                                </picture>
-                            </div>
-
-                            <div class="five_img2">
-                                <picture>
-                                    <source srcset="img/500/five/game2.png" media="(max-width: 500px)">
-                                    <source srcset="img/1024/five/game2.png" media="(max-width: 1024px)">
-                                    <img src="img/five/game2.png" alt="이미지2"/>
-                                </picture>
-                            </div>
-
-                            <div class="five_img3">
-                                <picture>
-                                    <source srcset="img/500/five/game3.png" media="(max-width: 500px)">
-                                    <source srcset="img/1024/five/game3.png" media="(max-width: 1024px)">
-                                    <img src="img/five/game3.png" alt="이미지3"/>
-                                </picture>
-                            </div>
-
-                        </div>
-
-                        <div class="morepage">
-
-                            <div class="morepage_box">
-
-                                <div class="box_white">
-
-                                    <div class="box_img">
-                                        <picture>
-                                            <source srcset="img/1024/five/lug.png" media="(max-width: 500px)">
-                                            <source srcset="img/1024/five/lug.png" media="(max-width: 1024px)">
-                                            <img src="img/five/lug.png" alt="이미지1"/>
-                                        </picture>
-
-                                        <picture class="hover_img">
-                                            <source srcset="img/1024/five/gamehover1.png" media="(max-width: 500px)">
-                                            <source srcset="img/1024/five/gamehover1.png" media="(max-width: 1024px)">
-                                            <img src="img/five/gamehover1.png" alt="이미지1"/>
-                                        </picture>
-
-                                    </div>
-
-                                    <div class="box_txt">
-                                        <div class="text1">BRÄNNBOLL 브렌볼</div>
-                                        <div class="text2">게이밍러그, 블랙, 195 cm</div>
-                                        <div class="text3">89,900원</div>
-                                    </div>
-
-                                    <div class="box_arrow">
-                                        <img src="img/five/Line.png" alt="arrow">
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <div class="morepage_box2">
-
-                                <div class="box_white2">
-
-                                    <div class="box_img2">
-                                        <picture>
-                                            <source srcset="img/1024/five/butcket.png" media="(max-width: 500px)">
-                                            <source srcset="img/1024/five/butcket.png" media="(max-width: 1024px)">
-                                            <img src="img/five/butcket.png" alt="이미지1"/>
-                                        </picture>
-
-                                        <picture class="hover_img2">
-                                            <source srcset="img/1024/five/gamehover2.png" media="(max-width: 500px)">
-                                            <source srcset="img/1024/five/gamehover2.png" media="(max-width: 1024px)">
-                                            <img src="img/five/gamehover2.png" alt="이미지1"/>
-                                        </picture>
-
-                                    </div>
-
-                                    <div class="box_txt2">
-                                        <div class="text4">BRÄNNBOLL 브렌볼</div>
-                                        <div class="text5">바구니, 그레이/옐로, 30x33x30 cm</div>
-                                        <div class="text6">34,900원</div>
-                                    </div>
-
-                                    <div class="box_arrow2">
-                                        <img src="img/five/Line.png" alt="arrow">
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <div class="morepage_box3">
-
-                                <div class="box_white3">
-
-                                    <div class="box_img3">
-                                        <picture>
-                                            <source srcset="img/1024/five/movetable.png" media="(max-width: 500px)">
-                                            <source srcset="img/1024/five/movetable.png" media="(max-width: 1024px)">
-                                            <img src="img/five/movetable.png" alt="이미지1"/>
-                                        </picture>
-
-                                        <picture class="hover_img3">
-                                            <source srcset="img/1024/five/gamehover3.png" media="(max-width: 500px)">
-                                            <source srcset="img/1024/five/gamehover3.png" media="(max-width: 1024px)">
-                                            <img src="img/five/gamehover3.png" alt="이미지1"/>
-                                        </picture>
-
-                                    </div>
-
-                                    <div class="box_txt3">
-                                        <div class="text7">BRÄNNBOLL 브렌볼</div>
-                                        <div class="text8">이동식선반유닛, 화이트, 56x62 cm</div>
-                                        <div class="text9">69,900원</div>
-                                    </div>
-
-                                    <div class="box_arrow3">
-                                        <img src="img/five/Line.png" alt="arrow">
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-                    </div>
-
-                    <div class="banner_white">
-
-                        <div class="banner_white_img">
-                            <img src="img/five/logo_black.png" alt="로고">
-                            <img src="img/five/logo_black.png" alt="로고">
-                            <img src="img/five/logo_black.png" alt="로고">
-                            <img src="img/five/logo_black.png" alt="로고">
-                            <img src="img/five/logo_black.png" alt="로고">
-                            <img src="img/five/logo_black.png" alt="로고">
-                            <img src="img/five/logo_black.png" alt="로고">
-                            <img src="img/five/logo_black.png" alt="로고">
-                            <img src="img/five/logo_black.png" alt="로고">
-                            <img src="img/five/logo_black.png" alt="로고">
-                            <img src="img/five/logo_black.png" alt="로고">
-                            <img src="img/five/logo_black.png" alt="로고">
-                        </div>
-                        
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="six">
-
-                <div class="six_text">브랜드 캠페인</div>
-
-                <div class="six_warp">
-
-                    <div class="six1">
-                        <div class="six1_img">
-
-                            <picture>
-                                <source srcset="img/500/six/six1.png" media="(max-width: 500px)">
-                                <source srcset="img/1024/six/six1.png" media="(max-width: 1024px)">
-                                <img src="img/six/six1.png" alt="이미지1" />
-                            </picture>
-
-                            <div class="six_title1">
-
-                                <span class="six1_subtext">
-                                    Investing in the future
-                                </span>
-
-                                <span class="six1_maintext">
-                                    IKEA Sustainability and Climate Reports FY24
-                                </span>
-
-                            </div>
-                            
-                        </div>
-                    </div>
-
-                    <div class="six2">
-                        <div class="six2_img">
-                    
-                    
-                            <picture>
-                                <source srcset="img/500/six/six2.png" media="(max-width: 500px)">
-                                <source srcset="img/1024/six/six2.png" media="(max-width: 1024px)">
-                                <img src="img/six/six2.png" alt="이미지2" />
-                            </picture>
-                    
-                    
-                            <div class="six_title2">
-                    
-                                <span class="six2_subtext">
-                                    For the love of all things sleep!
-                                </span>
-                    
-                                <span class="six2_maintext">
-                                    The big night in
-                                </span>
-
-                            </div>
-
-                        </div>
-                    </div>
-
-                    <div class="six3">
-                        <div class="six3_box">
-
-                            <div class="left">
-
-                                <div class="left_title">
-
-                                    <div class="left_sub">
-                                        IKEA in the 80s
-                                    </div>
-                                    
-                                    <div class="left_main">
-                                        Design <br>
-                                        flashback!
-                                    </div>
-
-                                </div>
-
-                                <div class="cloud">
-                            
-                                    <picture>
-                                        <source srcset="img/500/six/cloud.png" media="(max-width: 500px)">
-                                        <source srcset="img/1024/six/cloud.png" media="(max-width: 1024px)">
-                                        <img src="img/six/cloud.png" alt="구름" />
-                                    </picture>
-                            
-                                    <picture>
-                                        <source srcset="img/500/six/cloud.png" media="(max-width: 500px)">
-                                        <source srcset="img/1024/six/cloud.png" media="(max-width: 1024px)">
-                                        <img src="img/six/cloud.png" alt="구름" />
-                                    </picture>
-                            
-                                </div>
-                            
-                                <div class="cloud_hover">
-                            
-                                    <picture>
-                                        <source srcset="img/500/six/cloud_hover.png" media="(max-width: 500px)">
-                                        <source srcset="img/1024/six/cloud_hover.png" media="(max-width: 1024px)">
-                                        <img src="img/six/cloud_hover.png" alt="구름호버" />
-                                    </picture>
-                            
-                                    <picture>
-                                        <source srcset="img/500/six/cloud_hover.png" media="(max-width: 500px)">
-                                        <source srcset="img/1024/six/cloud_hover.png" media="(max-width: 1024px)">
-                                        <img src="img/six/cloud_hover.png" alt="구름호버" />
-                                    </picture>
-                                </div>
-
-                            </div>
-
-                            <div class="right">
-                                <video loop muted autoplay>
-                                    <source src="img/six/new3.mp4" type="video/mp4">
-                                </video>
-                            </div>
-
-                        </div>
-                    </div>
-
-                    <div class="six4">
-                        <div class="six4_img">
-                            <picture>
-                                <source srcset="img/500/six/six3.png" media="(max-width: 500px)">
-                                <source srcset="img/1024/six/six3.png" media="(max-width: 1024px)">
-                                <img src="img/six/six3.png" alt="이미지4" />
-                            </picture>
-                        
-                            <div class="six_title4">
-                        
-                                <span class="six4_subtext">
-                                    For the love of all things sleep!
-                                </span>
-                        
-                                <span class="six4_maintext">
-                                    The big night in
-                                </span>
-                        
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="six5">
-                        <div class="six5_img">
-                    
-                            <picture>
-                                <source srcset="img/500/six/six4.png" media="(max-width: 500px)">
-                                <source srcset="img/1024/six/six4.png" media="(max-width: 1024px)">
-                                <img src="img/six/six4.png" alt="이미지5" />
-                            </picture>
-                    
-                            <div class="six_title5">
-                    
-                                <span class="six5_subtext">
-                                    Investing in the future
-                                </span>
-                    
-                                <span class="six5_maintext">
-                                    IKEA Sustainability and Climate Reports FY24
-                                </span>
-                    
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="배너 크게 보기">
+        <button type="button" class="lightbox__close" id="lightbox-close" aria-label="닫기">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+        </button>
+        <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="이전 배너">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+        <div class="lightbox__content">
+            <div class="lightbox__stage" id="lightbox-stage"></div>
+            <div class="lightbox__caption" id="lightbox-caption"></div>
         </div>
-
-        <footer>
-        
-            <div class="footer">
-                <div class="footer_logo">
-                    <picture>
-                        <source srcset="img/500/footer/logo.png" media="(max-width: 500px)">
-                        <source srcset="img/1024/footer/logo.png" media="(max-width: 1024px)">
-                        <img src="img/footer/logo.png" alt="로고" />
-                    </picture>
-                </div>
-        
-                <div class="footer_txt">
-                    <ul>
-                        <li class="f_txt"><a href="#">개인정보처리방침</a></li>
-                        <li class="f_txt"><a href="#">쿠키 정책</a></li>
-                        <li class="f_txt"><a href="#">쿠키 설정</a></li>
-                        <li class="f_txt"><a href="#">웹사이트 이용약관</a></li>
-                        <li class="f_txt"><a href="#">Responsible disclosure</a></li>
-                    </ul>
-                </div>
-        
-                <div class="copy">
-                    &copy; Inter IKEA Systems B.V 1999-2025
-                </div>
-        
-                <div class="footer_icon">
-                    <ul>
-        
-                        <li class="f_icon">
-                            <a href="#">
-                                <picture>
-                                    <source srcset="img/500/footer/icon1.png" media="(max-width: 500px)">
-                                    <source srcset="img/1024/footer/icon1.png" media="(max-width: 1024px)">
-                                    <img src="img/footer/icon1.png" alt="아이콘" />
-                                </picture>
-                            </a>
-                        </li>
-        
-                        <li class="f_icon">
-                            <a href="#">
-                                <picture>
-                                    <source srcset="img/500/footer/icon2.png" media="(max-width: 500px)">
-                                    <source srcset="img/1024/footer/icon2.png" media="(max-width: 1024px)">
-                                    <img src="img/footer/icon2.png" alt="아이콘2" />
-                                </picture>
-                            </a>
-                        </li>
-        
-                        <li class="f_icon">
-                            <a href="#">
-                                <picture>
-                                    <source srcset="img/500/footer/icon3.png" media="(max-width: 500px)">
-                                    <source srcset="img/1024/footer/icon3.png" media="(max-width: 1024px)">
-                                    <img src="img/footer/icon3.png" alt="아이콘3" />
-                                </picture>
-                            </a>
-                        </li>
-        
-                        <li class="f_icon">
-                            <a href="#">
-                                <picture>
-                                    <source srcset="img/500/footer/icon4.png" media="(max-width: 500px)">
-                                    <source srcset="img/1024/footer/icon4.png" media="(max-width: 1024px)">
-                                    <img src="img/footer/icon4.png" alt="아이콘4" />
-                                </picture>
-                            </a>
-                        </li>
-        
-        
-        
-                    </ul>
-                </div>
-            </div>
-        
-        </footer>
-
+        <button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="다음 배너">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M8 4L14 10L8 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
     </div>
 
+    <!-- 취미 슬라이드에 사용하는 Swiper 라이브러리 (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="index.js"></script>
 </body>
 </html>

@@ -177,6 +177,7 @@
 
             if (source) {
                 const clone = source.cloneNode(true);
+                if (clone.tagName === 'IMG') clone.draggable = false;
                 lightboxStage.appendChild(clone);
                 if (clone.tagName === 'IMG') currentZoom = setupZoomPan(clone);
             }

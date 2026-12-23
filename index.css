@@ -144,7 +144,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     background-size: 140px 140px;
 }
 
-/* ---------- Ambient background (site-wide, fixed, always drifting) ---------- */
+/* 떠다니는 배경 그라데이션 */
 .ambient {
     position: fixed;
     inset: 0;
@@ -216,7 +216,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     .ambient__orb--c { animation: none; }
 }
 
-/* ---------- Scene glow (section-scoped moving gradient, Hero / Work) ---------- */
+/* 섹션별 배경 글로우 (히어로, Work) */
 .scene-glow {
     position: absolute;
     inset: 0;

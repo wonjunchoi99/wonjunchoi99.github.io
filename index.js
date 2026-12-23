@@ -238,6 +238,10 @@
         lightbox.addEventListener('click', (e) => {
             if (e.target === lightbox) closeLightbox();
         });
+
+        if (lightboxZoomIn) lightboxZoomIn.addEventListener('click', () => currentZoom && currentZoom.zoomIn());
+        if (lightboxZoomOut) lightboxZoomOut.addEventListener('click', () => currentZoom && currentZoom.zoomOut());
+        if (lightboxZoomReset) lightboxZoomReset.addEventListener('click', () => currentZoom && currentZoom.reset());
     }
 
     // 스크롤할 때 현재 섹션 메뉴 활성화

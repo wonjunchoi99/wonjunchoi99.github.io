@@ -188,12 +188,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     background: radial-gradient(circle, color-mix(in srgb, var(--glow-c) 34%, transparent), transparent 70%);
     animation: drift-c 38s linear infinite;
 }
-/*
-   각 블롭이 원래 자리로 돌아오는 닫힌 경로를 따라 계속 한 방향으로 순환합니다.
-   scale은 쓰지 않고 이동(translate)만 사용해서, "커졌다 작아지는" 느낌이 아니라
-   실제로 자리를 옮겨 다니는 느낌이 나도록 했습니다. easing도 linear로 바꿔서
-   구간마다 빨라졌다 느려지며 멈춰 보이는 대신 일정한 속도로 계속 흘러갑니다.
-*/
+/* scale 대신 translate만 써서 커졌다 작아졌다 하는 느낌 없이 실제로 떠다니는 것처럼. linear라서 속도 변화 없이 계속 흐름 */
 @keyframes drift-a {
     0%   { transform: translate(0, 0); }
     25%  { transform: translate(-55%, 40%); }
@@ -556,7 +551,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     object-fit: cover;
 }
 
-/* Desktop + mobile mockup pair (used for the Soopeazen project) */
+/* 수피젠 PC+모바일 목업 세트 */
 .project__media-group {
     position: relative;
 }
@@ -723,7 +718,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     margin-bottom: 20px;
 }
 
-/* Skill bars */
+/* 스킬바 */
 .skill-bars {
     display: flex;
     flex-direction: column;
@@ -759,7 +754,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     .skill-bar__fill { transition: none; }
 }
 
-/* Experience / Education shared row style */
+/* 경력/학력 공통 행 스타일 */
 .about__career,
 .about__education {
     display: flex;
@@ -799,7 +794,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     line-height: 1.6;
 }
 
-/* Certifications */
+/* 자격증 */
 .about__certs {
     display: flex;
     flex-direction: column;
@@ -1031,11 +1026,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     .hobby-swiper .swiper-slide { width: 340px; }
 }
 
-/*
-   호버/펄스 애니메이션이 만드는 그림자는 카드를 감싸는 이 바깥 요소(.hobby-card)에 둡니다.
-   안쪽 .hobby-card__frame은 overflow:hidden으로 이미지를 둥근 모서리에 맞춰 잘라내는 역할만 하는데,
-   같은 요소에 그림자까지 있으면 overflow에 의해 그림자 위아래가 잘려 보이기 때문입니다.
-*/
+/* 그림자는 바깥 .hobby-card에, frame은 overflow:hidden 역할만 (같이 두면 그림자가 잘림) */
 .hobby-card {
     position: relative;
     border-radius: var(--radius-soft);

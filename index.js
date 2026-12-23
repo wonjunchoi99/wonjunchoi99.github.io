@@ -1,7 +1,7 @@
 (() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Theme toggle (light/dark), remembers the user's choice
+    // 라이트/다크 테마 토글, 선택한 테마는 저장해둠
     const root = document.documentElement;
     const themeToggle = document.getElementById('theme-toggle');
     const storedTheme = localStorage.getItem('theme');
@@ -16,7 +16,7 @@
         localStorage.setItem('theme', next);
     });
 
-    // Mobile nav toggle
+    // 모바일 메뉴 토글
     const navToggle = document.getElementById('nav-toggle');
     const navMobile = document.getElementById('nav-mobile');
 
@@ -32,7 +32,7 @@
         });
     });
 
-    // Stagger delay for grouped items (skills, career, etc.)
+    // 그룹으로 묶인 아이템(스킬, 경력 등) 순서대로 딜레이 주기
     document.querySelectorAll('[data-stagger]').forEach((group) => {
         Array.from(group.children).forEach((child, i) => {
             child.classList.add('reveal');
@@ -40,11 +40,11 @@
         });
     });
 
-    // Scroll reveal
+    // 스크롤 reveal
     const revealTargets = document.querySelectorAll('.reveal, .reveal-media');
 
     if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-        // 위/아래 어느 방향으로 스크롤하든 화면에 들어오고 나갈 때마다 다시 재생됩니다.
+        // 스크롤 방향 상관없이 화면에 들어오고 나갈 때마다 다시 재생됨
         const revealObserver = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
@@ -59,7 +59,7 @@
         revealTargets.forEach((el) => el.classList.add('is-visible'));
     }
 
-    // Skill bar fill animation
+    // 스킬바 채워지는 애니메이션
     const skillFills = document.querySelectorAll('.skill-bar__fill');
     const fillBar = (el) => {
         const level = el.dataset.level || 0;
@@ -82,7 +82,7 @@
         skillFills.forEach(fillBar);
     }
 
-    // Banner lightbox
+    // 배너 라이트박스
     const bannerItems = Array.from(document.querySelectorAll('.banner-item'));
     const lightbox = document.getElementById('lightbox');
     const lightboxStage = document.getElementById('lightbox-stage');
@@ -172,7 +172,7 @@
         });
     }
 
-    // Active nav link on scroll
+    // 스크롤할 때 현재 섹션 메뉴 활성화
     const navLinks = document.querySelectorAll('[data-nav-link]');
     const sections = Array.from(navLinks)
         .map((link) => document.querySelector(link.getAttribute('href')))
@@ -195,7 +195,7 @@
         sections.forEach((section) => sectionObserver.observe(section));
     }
 
-    // Hobby carousel (Swiper)
+    // 취미 캐러셀 (Swiper)
     const hobbySwiperEl = document.querySelector('.hobby-swiper');
     if (hobbySwiperEl && window.Swiper) {
         new window.Swiper(hobbySwiperEl, {

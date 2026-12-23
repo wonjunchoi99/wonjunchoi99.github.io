@@ -1007,7 +1007,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     .lightbox__close { top: 12px; right: 12px; }
 }
 
-/* ---------- Etc / Hobby carousel (Swiper) ---------- */
+/* 기타 - 취미 캐러셀 */
 .etc { padding: clamp(64px, 8vw, 120px) 0; }
 
 .hobby-carousel {

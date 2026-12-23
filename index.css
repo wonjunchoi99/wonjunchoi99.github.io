@@ -777,10 +777,21 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     inset: 0;
     background: linear-gradient(0deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 55%);
 }
-.demo-banner__slide--a {
+.demo-banner__slide--a,
+.demo-banner__slide--b {
+    background: var(--bg-elevated);
+}
+.demo-banner__slide--a::before,
+.demo-banner__slide--b::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+.demo-banner__slide--a::before {
     background: radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--accent) 35%, transparent), var(--bg-elevated) 70%);
 }
-.demo-banner__slide--b {
+.demo-banner__slide--b::before {
     background: radial-gradient(circle at 80% 30%, color-mix(in srgb, var(--accent) 28%, transparent), var(--bg-elevated) 70%);
 }
 .demo-banner__text {

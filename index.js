@@ -216,4 +216,58 @@
             },
         });
     }
+
+    // 수피젠 데모: 카테고리 스와이프
+    const demoCateEl = document.getElementById('demoCateSwiper');
+    if (demoCateEl && window.Swiper) {
+        new window.Swiper(demoCateEl, {
+            slidesPerView: 'auto',
+            spaceBetween: 20,
+            freeMode: true,
+        });
+    }
+
+    document.querySelectorAll('.demo-cate__item [data-cate]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelectorAll('.demo-cate__item [data-cate]').forEach((el) => el.classList.remove('is-active'));
+            link.classList.add('is-active');
+        });
+    });
+
+    // 수피젠 데모: 메인 배너 스와이퍼
+    const demoBannerEl = document.getElementById('demoBannerSwiper');
+    if (demoBannerEl && window.Swiper) {
+        const demoCurrentEl = demoBannerEl.querySelector('.demo-banner__current');
+        const demoTotalEl = demoBannerEl.querySelector('.demo-banner__total');
+
+        new window.Swiper(demoBannerEl, {
+            slidesPerView: 1,
+            centeredSlides: true,
+            loop: true,
+            speed: 600,
+            autoplay: prefersReducedMotion ? false : {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.demo-banner__pagination',
+                type: 'progressbar',
+            },
+            navigation: {
+                prevEl: '#demoBannerPrev',
+                nextEl: '#demoBannerNext',
+            },
+            on: {
+                init(swiper) {
+                    const total = swiper.slides.filter((slide) => !slide.classList.contains('swiper-slide-duplicate')).length;
+                    if (demoTotalEl) demoTotalEl.textContent = String(total).padStart(2, '0');
+                    if (demoCurrentEl) demoCurrentEl.textContent = String(swiper.realIndex + 1).padStart(2, '0');
+                },
+                slideChange(swiper) {
+                    if (demoCurrentEl) demoCurrentEl.textContent = String(swiper.realIndex + 1).padStart(2, '0');
+                },
+            },
+        });
+    }
 })();

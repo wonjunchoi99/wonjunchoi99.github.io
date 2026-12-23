@@ -101,14 +101,14 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     }
 }
 
-/* ---------- Layout helpers ---------- */
+/* 레이아웃 */
 .section__inner {
     max-width: var(--container);
     margin: 0 auto;
     padding: 0 24px;
 }
 
-/* ---------- Scroll reveal ---------- */
+/* 스크롤 나타남 효과 */
 .reveal {
     opacity: 0;
     transform: translateY(20px);

@@ -763,26 +763,14 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     align-items: flex-end;
     overflow: hidden;
 }
-.demo-banner__slide--photo img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-}
-.demo-banner__slide--photo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(0deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 55%);
-}
 .demo-banner__slide--a,
-.demo-banner__slide--b {
+.demo-banner__slide--b,
+.demo-banner__slide--c {
     background: var(--bg-elevated);
 }
 .demo-banner__slide--a::before,
-.demo-banner__slide--b::before {
+.demo-banner__slide--b::before,
+.demo-banner__slide--c::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -793,6 +781,9 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 .demo-banner__slide--b::before {
     background: radial-gradient(circle at 80% 30%, color-mix(in srgb, var(--accent) 28%, transparent), var(--bg-elevated) 70%);
+}
+.demo-banner__slide--c::before {
+    background: radial-gradient(circle at 50% 85%, color-mix(in srgb, var(--accent) 30%, transparent), var(--bg-elevated) 70%);
 }
 .demo-banner__text {
     position: relative;

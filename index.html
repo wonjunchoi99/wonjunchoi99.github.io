@@ -488,7 +488,20 @@
             </svg>
         </button>
         <div class="lightbox__content">
-            <div class="lightbox__stage" id="lightbox-stage"></div>
+            <div class="lightbox__stage-wrap">
+                <div class="lightbox__stage" id="lightbox-stage"></div>
+                <div class="lightbox__zoom-controls">
+                    <button type="button" id="lightbox-zoom-out" aria-label="축소">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    </button>
+                    <button type="button" id="lightbox-zoom-reset" aria-label="원래 크기">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/></svg>
+                    </button>
+                    <button type="button" id="lightbox-zoom-in" aria-label="확대">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    </button>
+                </div>
+            </div>
             <div class="lightbox__caption" id="lightbox-caption"></div>
         </div>
         <button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="다음 배너">

@@ -947,7 +947,11 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .demo-tabpanel { display: none; }
 .demo-tabpanel.is-active { display: block; }
 
-/* 카테고리 탭: 브랜드 필터 */
+.demo-view-mobile { display: none; }
+.demo-frame[data-view="mobile"] .demo-view-pc { display: none; }
+.demo-frame[data-view="mobile"] .demo-view-mobile { display: block; }
+
+/* 브랜드페이지 탭: 브랜드 필터 */
 .demo-brandnav {
     display: flex;
     flex-wrap: wrap;

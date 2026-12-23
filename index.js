@@ -295,7 +295,7 @@
             slidesPerView: 3,
             spaceBetween: 16,
             centeredSlides: true,
-            loop: true,
+            loop: false,
             speed: 600,
             observer: true,
             observeParents: true,

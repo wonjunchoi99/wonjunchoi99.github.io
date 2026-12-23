@@ -224,6 +224,8 @@
             slidesPerView: 'auto',
             spaceBetween: 20,
             freeMode: true,
+            observer: true,
+            observeParents: true,
         });
     }
 

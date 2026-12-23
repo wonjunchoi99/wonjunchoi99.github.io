@@ -123,24 +123,56 @@
                 detailZoom.className = 'lightbox__detail-zoom';
                 const detailLabel = document.createElement('p');
                 detailLabel.className = 'lightbox__detail-label';
-                detailLabel.textContent = '설명을 보려면 사진 위의 점을 눌러보세요';
                 detail.appendChild(detailZoom);
                 detail.appendChild(detailLabel);
 
+                // 영역(x,y,w,h, %)을 비율 그대로 - 잘라내지 않고 가로/세로 꽉 채워서 보여줌
+                const renderZoomRegion = (region) => {
+                    const naturalW = source.naturalWidth || source.width || 1;
+                    const naturalH = source.naturalHeight || source.height || 1;
+                    const regionWpx = (region.w / 100) * naturalW;
+                    const regionHpx = (region.h / 100) * naturalH;
+
+                    detailZoom.style.aspectRatio = `${regionWpx} / ${regionHpx}`;
+                    detailZoom.innerHTML = '';
+
+                    const zoomImg = document.createElement('img');
+                    zoomImg.className = 'lightbox__detail-zoom-img';
+                    zoomImg.alt = '';
+
+                    const position = () => {
+                        const cw = detailZoom.clientWidth || 1;
+                        const scale = cw / regionWpx;
+                        zoomImg.style.width = `${naturalW * scale}px`;
+                        zoomImg.style.height = `${naturalH * scale}px`;
+                        zoomImg.style.left = `${-(region.x / 100) * naturalW * scale}px`;
+                        zoomImg.style.top = `${-(region.y / 100) * naturalH * scale}px`;
+                    };
+
+                    zoomImg.src = source.src;
+                    if (zoomImg.complete && zoomImg.naturalWidth) {
+                        requestAnimationFrame(position);
+                    } else {
+                        zoomImg.addEventListener('load', position);
+                    }
+
+                    detailZoom.appendChild(zoomImg);
+                };
+
                 const showDetail = (a) => {
-                    detailZoom.style.backgroundImage = `url("${source.src}")`;
-                    detailZoom.style.backgroundSize = '450%';
-                    detailZoom.style.backgroundPosition = `${a.x}% ${a.y}%`;
+                    renderZoomRegion(a);
                     detailLabel.textContent = a.label;
-                    detail.classList.add('has-detail');
                 };
 
                 annotations.forEach((a, i) => {
+                    const cx = a.x + a.w / 2;
+                    const cy = a.y + a.h / 2;
+
                     const marker = document.createElement('button');
                     marker.type = 'button';
-                    marker.className = 'lightbox-annotation' + (a.x > 55 ? ' lightbox-annotation--flip' : '');
-                    marker.style.left = a.x + '%';
-                    marker.style.top = a.y + '%';
+                    marker.className = 'lightbox-annotation' + (cx > 55 ? ' lightbox-annotation--flip' : '');
+                    marker.style.left = cx + '%';
+                    marker.style.top = cy + '%';
                     marker.setAttribute('aria-label', a.label);
 
                     const label = document.createElement('span');

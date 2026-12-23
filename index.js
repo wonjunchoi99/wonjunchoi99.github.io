@@ -248,6 +248,8 @@
             centeredSlides: true,
             loop: true,
             speed: 600,
+            observer: true,
+            observeParents: true,
             autoplay: prefersReducedMotion ? false : {
                 delay: 4000,
                 disableOnInteraction: false,

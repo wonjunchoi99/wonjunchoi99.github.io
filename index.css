@@ -751,62 +751,55 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 
 .demo-banner {
     position: relative;
-    border-radius: 14px;
-    overflow: hidden;
-    aspect-ratio: 16 / 7;
     margin-bottom: 20px;
 }
 .demo-banner__slide {
     position: relative;
     width: 100%;
     height: 100%;
-    display: flex;
-    align-items: flex-end;
+    border-radius: 14px;
     overflow: hidden;
-}
-.demo-banner__slide--a,
-.demo-banner__slide--b,
-.demo-banner__slide--c {
     background: var(--bg-elevated);
 }
-.demo-banner__slide--a::before,
-.demo-banner__slide--b::before,
-.demo-banner__slide--c::before {
+.demo-banner__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.demo-banner--pc { aspect-ratio: 20 / 7; }
+.demo-banner--pc .demo-banner__slide img {
+    filter: brightness(0.5);
+    transition: filter 0.4s var(--ease);
+}
+.demo-banner--pc .swiper-slide-active img { filter: brightness(1); }
+.demo-banner--m { aspect-ratio: 3 / 4; }
+.demo-banner__slide:has(.demo-banner__text)::after {
     content: '';
     position: absolute;
     inset: 0;
-    z-index: 0;
-}
-.demo-banner__slide--a::before {
-    background: radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--accent) 35%, transparent), var(--bg-elevated) 70%);
-}
-.demo-banner__slide--b::before {
-    background: radial-gradient(circle at 80% 30%, color-mix(in srgb, var(--accent) 28%, transparent), var(--bg-elevated) 70%);
-}
-.demo-banner__slide--c::before {
-    background: radial-gradient(circle at 50% 85%, color-mix(in srgb, var(--accent) 30%, transparent), var(--bg-elevated) 70%);
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.65), transparent 55%);
 }
 .demo-banner__text {
-    position: relative;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: 1;
-    padding: 18px clamp(16px, 3vw, 28px);
+    padding: 16px;
     color: #fff;
 }
-.demo-banner__slide--a .demo-banner__text,
-.demo-banner__slide--b .demo-banner__text,
-.demo-banner__slide--c .demo-banner__text {
-    color: var(--text);
-}
 .demo-banner__t1 {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 4px;
 }
 .demo-banner__t2 {
-    font-size: clamp(1rem, 1.6vw, 1.3rem);
+    font-size: clamp(0.85rem, 1.4vw, 1.1rem);
     font-weight: 700;
+    color: #fff;
+    opacity: 0.95;
 }
 
 .demo-banner__pagination-wrap {

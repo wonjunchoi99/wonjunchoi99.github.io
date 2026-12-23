@@ -424,7 +424,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .btn svg { transition: transform 0.3s var(--ease); }
 .btn:hover svg { transform: translate(3px, -3px); }
 
-/* ---------- Hero ---------- */
+/* 히어로 */
 .hero {
     position: relative;
     overflow: hidden;

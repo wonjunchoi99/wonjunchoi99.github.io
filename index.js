@@ -160,7 +160,10 @@
 
                     media.appendChild(marker);
 
-                    if (i === 0) showDetail(a);
+                    if (i === 0) {
+                        marker.classList.add('is-active');
+                        showDetail(a);
+                    }
                 });
 
                 layout.appendChild(media);

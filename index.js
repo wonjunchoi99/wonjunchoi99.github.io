@@ -95,114 +95,73 @@
         let currentIndex = 0;
         let lastFocused = null;
 
+        // 사진을 자유롭게 확대/이동: 휠로 확대, 드래그로 이동, 더블클릭으로 토글
+        const setupZoomPan = (img) => {
+            let scale = 1;
+            let tx = 0;
+            let ty = 0;
+            let dragging = false;
+            let startX = 0;
+            let startY = 0;
+            let startTx = 0;
+            let startTy = 0;
+
+            const apply = () => {
+                img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+                img.style.cursor = scale > 1 ? 'grab' : 'zoom-in';
+            };
+
+            const setScale = (next) => {
+                scale = Math.min(4, Math.max(1, next));
+                if (scale === 1) {
+                    tx = 0;
+                    ty = 0;
+                }
+                apply();
+            };
+
+            img.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                setScale(scale + (e.deltaY < 0 ? 0.3 : -0.3));
+            }, { passive: false });
+
+            img.addEventListener('dblclick', () => setScale(scale > 1 ? 1 : 2.5));
+
+            img.addEventListener('click', () => {
+                if (!dragging && scale === 1) setScale(2.2);
+            });
+
+            img.addEventListener('pointerdown', (e) => {
+                if (scale <= 1) return;
+                dragging = true;
+                startX = e.clientX;
+                startY = e.clientY;
+                startTx = tx;
+                startTy = ty;
+                img.setPointerCapture(e.pointerId);
+            });
+            img.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                tx = startTx + (e.clientX - startX);
+                ty = startTy + (e.clientY - startY);
+                apply();
+            });
+            const endDrag = () => { dragging = false; };
+            img.addEventListener('pointerup', endDrag);
+            img.addEventListener('pointercancel', endDrag);
+
+            apply();
+        };
+
         const renderStage = (index) => {
             const item = bannerItems[index];
             const source = item.querySelector('.placeholder-media, img');
             lightboxStage.innerHTML = '';
 
-            let annotations = [];
-            if (item.dataset.annotations) {
-                try {
-                    annotations = JSON.parse(item.dataset.annotations);
-                } catch (err) {
-                    annotations = [];
-                }
-            }
-
-            if (source && annotations.length && source.tagName === 'IMG') {
-                const layout = document.createElement('div');
-                layout.className = 'lightbox__annotated';
-
-                const media = document.createElement('div');
-                media.className = 'lightbox__media';
-                media.appendChild(source.cloneNode(true));
-
-                const detail = document.createElement('div');
-                detail.className = 'lightbox__detail';
-                const detailZoom = document.createElement('div');
-                detailZoom.className = 'lightbox__detail-zoom';
-                const detailLabel = document.createElement('p');
-                detailLabel.className = 'lightbox__detail-label';
-                detail.appendChild(detailZoom);
-                detail.appendChild(detailLabel);
-
-                // 영역(x,y,w,h, %)을 비율 그대로 - 잘라내지 않고 가로/세로 꽉 채워서 보여줌
-                const renderZoomRegion = (region) => {
-                    const naturalW = source.naturalWidth || source.width || 1;
-                    const naturalH = source.naturalHeight || source.height || 1;
-                    const regionWpx = (region.w / 100) * naturalW;
-                    const regionHpx = (region.h / 100) * naturalH;
-
-                    detailZoom.style.aspectRatio = `${regionWpx} / ${regionHpx}`;
-                    detailZoom.innerHTML = '';
-
-                    const zoomImg = document.createElement('img');
-                    zoomImg.className = 'lightbox__detail-zoom-img';
-                    zoomImg.alt = '';
-
-                    const position = () => {
-                        const cw = detailZoom.clientWidth || 1;
-                        const scale = cw / regionWpx;
-                        zoomImg.style.width = `${naturalW * scale}px`;
-                        zoomImg.style.height = `${naturalH * scale}px`;
-                        zoomImg.style.left = `${-(region.x / 100) * naturalW * scale}px`;
-                        zoomImg.style.top = `${-(region.y / 100) * naturalH * scale}px`;
-                    };
-
-                    zoomImg.src = source.src;
-                    if (zoomImg.complete && zoomImg.naturalWidth) {
-                        requestAnimationFrame(position);
-                    } else {
-                        zoomImg.addEventListener('load', position);
-                    }
-
-                    detailZoom.appendChild(zoomImg);
-                };
-
-                const showDetail = (a) => {
-                    renderZoomRegion(a);
-                    detailLabel.textContent = a.label;
-                };
-
-                annotations.forEach((a, i) => {
-                    const cx = a.x + a.w / 2;
-                    const cy = a.y + a.h / 2;
-
-                    const marker = document.createElement('button');
-                    marker.type = 'button';
-                    marker.className = 'lightbox-annotation' + (cx > 55 ? ' lightbox-annotation--flip' : '');
-                    marker.style.left = cx + '%';
-                    marker.style.top = cy + '%';
-                    marker.setAttribute('aria-label', a.label);
-
-                    const label = document.createElement('span');
-                    label.className = 'lightbox-annotation__label';
-                    label.textContent = a.label;
-                    marker.appendChild(label);
-
-                    marker.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        const wasActive = marker.classList.contains('is-active');
-                        media.querySelectorAll('.lightbox-annotation.is-active').forEach((m) => m.classList.remove('is-active'));
-                        if (!wasActive) {
-                            marker.classList.add('is-active');
-                            showDetail(a);
-                        }
-                    });
-
-                    media.appendChild(marker);
-
-                    if (i === 0) {
-                        marker.classList.add('is-active');
-                        showDetail(a);
-                    }
-                });
-
-                layout.appendChild(media);
-                layout.appendChild(detail);
-                lightboxStage.appendChild(layout);
-            } else if (source) {
-                lightboxStage.appendChild(source.cloneNode(true));
+            if (source) {
+                const clone = source.cloneNode(true);
+                lightboxStage.appendChild(clone);
+                if (clone.tagName === 'IMG') setupZoomPan(clone);
             }
 
             lightboxCaption.innerHTML = '';

@@ -129,8 +129,11 @@
                 setScale(scale + (e.deltaY < 0 ? 0.3 : -0.3));
             }, { passive: false });
 
+            img.addEventListener('dragstart', (e) => e.preventDefault());
+
             img.addEventListener('pointerdown', (e) => {
                 if (scale <= 1) return;
+                e.preventDefault();
                 dragging = true;
                 startX = e.clientX;
                 startY = e.clientY;

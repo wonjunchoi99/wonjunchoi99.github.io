@@ -137,16 +137,28 @@
                 startTx = tx;
                 startTy = ty;
                 img.setPointerCapture(e.pointerId);
+                img.style.cursor = 'grabbing';
             });
             img.addEventListener('pointermove', (e) => {
-                if (!dragging) return;
+                // 버튼을 누른 채 드래그할 때만 이동 (단순히 마우스가 지나가기만 할 때는 반응 안 함)
+                if (!dragging || e.buttons === 0) {
+                    if (dragging) endDrag();
+                    return;
+                }
                 tx = startTx + (e.clientX - startX);
                 ty = startTy + (e.clientY - startY);
                 apply();
             });
-            const endDrag = () => { dragging = false; };
+            const endDrag = () => {
+                dragging = false;
+                img.style.cursor = scale > 1 ? 'grab' : 'default';
+            };
             img.addEventListener('pointerup', endDrag);
             img.addEventListener('pointercancel', endDrag);
+            img.addEventListener('lostpointercapture', endDrag);
+            img.addEventListener('pointerleave', (e) => {
+                if (dragging && e.buttons === 0) endDrag();
+            });
 
             apply();
 

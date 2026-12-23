@@ -972,51 +972,174 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     border-color: var(--accent);
 }
 
-/* 카테고리 / 브랜드페이지 탭: 상품 그리드 */
-.demo-prodgrid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
+/* 상품 카드 (TOP SELECTION 스와이퍼 / 브랜드페이지 그리드 / 모바일 가로 리스트 공통) */
+.demo-prodcard {
+    display: block;
+    font-size: 0.8rem;
+    list-style: none;
 }
-@container demoframe (max-width: 420px) {
-    .demo-prodgrid { grid-template-columns: repeat(2, 1fr); }
-}
-.demo-prodcard { font-size: 0.8rem; }
-.demo-prodcard .placeholder-media {
+.demo-prodcard img {
+    width: 100%;
     aspect-ratio: 3 / 4;
+    object-fit: cover;
     border-radius: 10px;
-    font-size: 0.7rem;
-    padding: 10px;
+    background: var(--bg-elevated);
     margin-bottom: 8px;
+    display: block;
+}
+.demo-prodcard__brand {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-bottom: 2px;
 }
 .demo-prodcard p {
     font-weight: 600;
     margin-bottom: 2px;
+    line-height: 1.35;
 }
-.demo-prodcard span {
+.demo-prodcard span:last-child {
     color: var(--text-muted);
     font-variant-numeric: tabular-nums;
 }
 
-/* 브랜드페이지 탭: 브랜드 히어로 */
-.demo-brand-hero {
+/* TOP SELECTION 가로 스와이퍼 (메인화면 PC) */
+.demo-topsel {
     position: relative;
-    margin-bottom: 20px;
+    margin-bottom: 28px;
 }
-.demo-brand-hero .placeholder-media {
-    aspect-ratio: 21 / 9;
-    border-radius: 12px;
+.demo-topsel__title {
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    margin-bottom: 14px;
 }
-.demo-brand-hero__text {
+.demo-topsel__swiper { overflow: hidden; }
+.demo-topsel .demo-prodcard { width: 150px; flex-shrink: 0; }
+.demo-topsel__nav {
     position: absolute;
-    left: 20px;
-    bottom: 16px;
+    top: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
-.demo-brand-hero__text .demo-banner__t1 { color: var(--accent); }
-.demo-brand-hero__text .demo-banner__t2 { color: var(--text); }
+.demo-topsel__nav:hover { color: var(--accent); border-color: var(--accent); }
+.demo-topsel__nav--prev { right: 36px; }
+.demo-topsel__nav--next { right: 0; }
+.demo-topsel__nav.swiper-button-disabled { opacity: 0.35; pointer-events: none; }
+
+/* 상품 그리드 (브랜드페이지 PC) */
+.demo-prodgrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
 @container demoframe (max-width: 420px) {
-    .demo-brand-hero .placeholder-media { aspect-ratio: 4 / 5; }
+    .demo-prodgrid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* 상품 가로 리스트 (모바일) */
+.demo-prodgrid-m {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 4px;
+}
+.demo-prodgrid-m .demo-prodcard { width: 120px; flex-shrink: 0; }
+
+/* 브랜드 스타일링 3카드 (메인화면 PC, mm_sec04) */
+.demo-brandrow__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+@container demoframe (max-width: 420px) {
+    .demo-brandrow__grid { grid-template-columns: 1fr; }
+}
+.demo-brandrow__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.2s var(--ease);
+}
+.demo-brandrow__card:hover { border-color: var(--accent); }
+.demo-brandrow__card svg {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    transition: transform 0.3s var(--ease);
+}
+.demo-brandrow__card:hover svg { transform: translate(4px, -50%); }
+.demo-brandrow__logo {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+.demo-brandrow__logo em { font-style: normal; color: var(--accent); }
+.demo-brandrow__desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    padding-right: 24px;
+}
+
+/* 브랜드페이지 탭: 모바일 (좌측 카테고리 + 우측 브랜드 리스트) */
+.demo-brandmenu-m { display: flex; min-height: 340px; }
+.demo-brandmenu-m__nav {
+    display: flex;
+    flex-direction: column;
+    width: 92px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--border);
+}
+.demo-brandmenu-m__nav button {
+    padding: 14px 10px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-align: left;
+    color: var(--text-muted);
+}
+.demo-brandmenu-m__nav button.is-active {
+    background: var(--text);
+    color: var(--accent-contrast);
+    font-weight: 700;
+}
+.demo-brandmenu-m__content { flex: 1; padding: 20px; }
+.demo-brandmenu-m__logos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    height: 100%;
+}
+.demo-brandmenu-m__logo {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+.demo-brandmenu-m__logo em { font-style: normal; color: var(--accent); }
+.demo-brandmenu-m__logo--soopeazen { color: var(--accent); }
+.demo-brandmenu-m__content .demo-prodgrid-m { display: none; flex-wrap: wrap; }
+.demo-brandmenu-m__content.is-showing-products .demo-brandmenu-m__logos { display: none; }
+.demo-brandmenu-m__content.is-showing-products .demo-prodgrid-m { display: flex; }
 
 .project-extra__label {
     font-size: 0.85rem;

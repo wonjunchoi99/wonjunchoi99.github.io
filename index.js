@@ -241,11 +241,10 @@
             <span>${p.price}</span>
         </${tag}>`;
 
-    const fillProductList = (elId, tag, extraClass) => {
+    const fillProductList = (elId, tag) => {
         const el = document.getElementById(elId);
         if (!el) return;
         el.innerHTML = DEMO_PRODUCTS.map((p) => productCardHTML(p, tag)).join('');
-        if (extraClass) el.querySelectorAll(`.${tag === 'li' ? 'demo-prodcard' : ''}`);
     };
 
     fillProductList('demoProdGridPc', 'li');

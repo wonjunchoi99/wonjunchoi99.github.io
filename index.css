@@ -1008,6 +1008,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     border-radius: var(--radius-soft);
     touch-action: none;
     user-select: none;
+    -webkit-user-drag: none;
+    user-drag: none;
 }
 
 .lightbox__zoom-controls {

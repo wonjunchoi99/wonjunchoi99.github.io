@@ -665,6 +665,25 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     }
 }
 
+.project-extra__label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+.project-extra__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+.project-extra__grid .banner-item {
+    aspect-ratio: 3 / 4;
+    margin-bottom: 0;
+}
+@media (max-width: 480px) {
+    .project-extra__grid { gap: 8px; }
+}
+
 /* 소개 섹션 */
 .about {
     padding: clamp(64px, 8vw, 120px) 0;

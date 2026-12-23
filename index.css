@@ -792,7 +792,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     color: #fff;
 }
 .demo-banner__slide--a .demo-banner__text,
-.demo-banner__slide--b .demo-banner__text {
+.demo-banner__slide--b .demo-banner__text,
+.demo-banner__slide--c .demo-banner__text {
     color: var(--text);
 }
 .demo-banner__t1 {

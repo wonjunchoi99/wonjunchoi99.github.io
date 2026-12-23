@@ -274,4 +274,49 @@
             },
         });
     }
+
+    // 수피젠 데모: 탭 전환 (메인화면 / 카테고리 / 브랜드페이지), 다시 누르면 접힘
+    const demoTabBtns = document.querySelectorAll('.demo-tabs__btn');
+    const demoPanel = document.getElementById('demoPanel');
+    demoTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const isAlreadyActive = btn.classList.contains('is-active');
+
+            if (isAlreadyActive) {
+                demoPanel.classList.toggle('is-collapsed');
+                return;
+            }
+
+            demoPanel.classList.remove('is-collapsed');
+            demoTabBtns.forEach((b) => {
+                b.classList.remove('is-active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            btn.classList.add('is-active');
+            btn.setAttribute('aria-selected', 'true');
+
+            const target = btn.dataset.demoTab;
+            document.querySelectorAll('.demo-tabpanel').forEach((panel) => {
+                panel.classList.toggle('is-active', panel.dataset.demoTabpanel === target);
+            });
+        });
+    });
+
+    // 수피젠 데모: PC / 모바일 토글
+    const demoFrame = document.getElementById('demoFrame');
+    document.querySelectorAll('.demo-view-toggle__btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.demo-view-toggle__btn').forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            if (demoFrame) demoFrame.setAttribute('data-view', btn.dataset.demoView);
+        });
+    });
+
+    // 수피젠 데모: 카테고리 탭 브랜드 필터
+    document.querySelectorAll('.demo-brandnav__item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            btn.parentElement.querySelectorAll('.demo-brandnav__item').forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+        });
+    });
 })();

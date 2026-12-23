@@ -1,4 +1,4 @@
-/* ---------- Font ---------- */
+/* 폰트 */
 @font-face {
     font-family: 'Pretendard Variable';
     src: url('fonts/PretendardVariable.woff2') format('woff2-variations'),
@@ -8,7 +8,7 @@
     font-display: swap;
 }
 
-/* ---------- Tokens ---------- */
+/* 색상/크기 변수 */
 :root {
     --bg: #f1f2f5;
     --bg-elevated: #f9f9fb;
@@ -71,7 +71,7 @@
     --glow-c: #ffbb44;
 }
 
-/* ---------- Reset ---------- */
+/* 리셋 */
 *, *::before, *::after { box-sizing: border-box; }
 html {
     scroll-behavior: smooth;

@@ -255,71 +255,120 @@
                         </div>
 
                         <div class="project__demo reveal-media">
-                            <p class="project__demo-note">실제 운영 사이트는 리뉴얼되어 당시 화면과 달라졌습니다. 그때 만들었던 메인 화면 구조를 바탕으로 핵심 인터랙션만 다시 구현한 데모입니다.</p>
+                            <p class="project__demo-note">실제 운영 사이트는 리뉴얼되어 당시 화면과 달라졌습니다. 그때 만들었던 메인 화면 · 카테고리 · 브랜드페이지 구조를 바탕으로 핵심 인터랙션만 다시 구현한 데모입니다.</p>
 
-                            <div class="demo-frame">
-                                <div class="demo-frame__bar">
-                                    <span class="demo-frame__dot"></span>
-                                    <span class="demo-frame__dot"></span>
-                                    <span class="demo-frame__dot"></span>
-                                    <span class="demo-frame__url">soopeazen.com</span>
-                                </div>
+                            <div class="demo-tabs" role="tablist">
+                                <button type="button" class="demo-tabs__btn is-active" data-demo-tab="main" role="tab" aria-selected="true">메인화면</button>
+                                <button type="button" class="demo-tabs__btn" data-demo-tab="category" role="tab" aria-selected="false">카테고리</button>
+                                <button type="button" class="demo-tabs__btn" data-demo-tab="brand" role="tab" aria-selected="false">브랜드페이지</button>
+                            </div>
 
-                                <div class="demo-frame__body">
-                                    <div class="demo-cate swiper" id="demoCateSwiper">
-                                        <ul class="demo-cate__list swiper-wrapper">
-                                            <li class="demo-cate__item demo-cate__item--sparkle swiper-slide"><a href="#" data-cate>SALE</a></li>
-                                            <li class="demo-cate__item swiper-slide"><a href="#" data-cate>브랜드</a></li>
-                                            <li class="demo-cate__item swiper-slide"><a href="#" data-cate>BEST</a></li>
-                                            <li class="demo-cate__item swiper-slide"><a href="#" data-cate>신규&amp;재입고</a></li>
-                                            <li class="demo-cate__item swiper-slide"><a href="#" data-cate>고객센터</a></li>
-                                            <li class="demo-cate__item swiper-slide"><a href="#" data-cate>상품 리뷰</a></li>
-                                            <li class="demo-cate__item swiper-slide"><a href="#" data-cate>주문제작</a></li>
-                                        </ul>
+                            <div class="demo-panel" id="demoPanel">
+                                <div class="demo-frame" id="demoFrame" data-view="pc">
+                                    <div class="demo-frame__bar">
+                                        <span class="demo-frame__dot"></span>
+                                        <span class="demo-frame__dot"></span>
+                                        <span class="demo-frame__dot"></span>
+                                        <span class="demo-frame__url">soopeazen.com</span>
+                                        <div class="demo-view-toggle">
+                                            <button type="button" class="demo-view-toggle__btn is-active" data-demo-view="pc">PC</button>
+                                            <button type="button" class="demo-view-toggle__btn" data-demo-view="mobile">모바일</button>
+                                        </div>
                                     </div>
 
-                                    <div class="demo-banner swiper" id="demoBannerSwiper">
-                                        <div class="swiper-wrapper">
-                                            <div class="swiper-slide demo-banner__slide demo-banner__slide--c">
-                                                <div class="demo-banner__text">
-                                                    <p class="demo-banner__t1">TACTICAL OUTDOOR</p>
-                                                    <p class="demo-banner__t2">겨울, 더 단단하게</p>
-                                                </div>
+                                    <div class="demo-frame__body">
+                                        <!-- 탭: 메인화면 -->
+                                        <div class="demo-tabpanel is-active" data-demo-tabpanel="main">
+                                            <div class="demo-cate swiper" id="demoCateSwiper">
+                                                <ul class="demo-cate__list swiper-wrapper">
+                                                    <li class="demo-cate__item demo-cate__item--sparkle swiper-slide"><a href="#" data-cate>SALE</a></li>
+                                                    <li class="demo-cate__item swiper-slide"><a href="#" data-cate>브랜드</a></li>
+                                                    <li class="demo-cate__item swiper-slide"><a href="#" data-cate>BEST</a></li>
+                                                    <li class="demo-cate__item swiper-slide"><a href="#" data-cate>신규&amp;재입고</a></li>
+                                                    <li class="demo-cate__item swiper-slide"><a href="#" data-cate>고객센터</a></li>
+                                                    <li class="demo-cate__item swiper-slide"><a href="#" data-cate>상품 리뷰</a></li>
+                                                    <li class="demo-cate__item swiper-slide"><a href="#" data-cate>주문제작</a></li>
+                                                </ul>
                                             </div>
-                                            <div class="swiper-slide demo-banner__slide demo-banner__slide--a">
-                                                <div class="demo-banner__text">
-                                                    <p class="demo-banner__t1">NEW ARRIVAL</p>
-                                                    <p class="demo-banner__t2">신상품 입고 소식</p>
+
+                                            <div class="demo-banner swiper" id="demoBannerSwiper">
+                                                <div class="swiper-wrapper">
+                                                    <div class="swiper-slide demo-banner__slide demo-banner__slide--c">
+                                                        <div class="demo-banner__text">
+                                                            <p class="demo-banner__t1">TACTICAL OUTDOOR</p>
+                                                            <p class="demo-banner__t2">겨울, 더 단단하게</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="swiper-slide demo-banner__slide demo-banner__slide--a">
+                                                        <div class="demo-banner__text">
+                                                            <p class="demo-banner__t1">NEW ARRIVAL</p>
+                                                            <p class="demo-banner__t2">신상품 입고 소식</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="swiper-slide demo-banner__slide demo-banner__slide--b">
+                                                        <div class="demo-banner__text">
+                                                            <p class="demo-banner__t1">WINTER SALE</p>
+                                                            <p class="demo-banner__t2">최대 30% 할인</p>
+                                                        </div>
+                                                    </div>
                                                 </div>
+
+                                                <div class="demo-banner__pagination-wrap">
+                                                    <span class="demo-banner__current">01</span>
+                                                    <div class="swiper-pagination demo-banner__pagination"></div>
+                                                    <span class="demo-banner__total">03</span>
+                                                </div>
+
+                                                <button type="button" class="demo-banner__nav demo-banner__nav--prev" id="demoBannerPrev" aria-label="이전 배너">
+                                                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                                </button>
+                                                <button type="button" class="demo-banner__nav demo-banner__nav--next" id="demoBannerNext" aria-label="다음 배너">
+                                                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                                </button>
                                             </div>
-                                            <div class="swiper-slide demo-banner__slide demo-banner__slide--b">
-                                                <div class="demo-banner__text">
-                                                    <p class="demo-banner__t1">WINTER SALE</p>
-                                                    <p class="demo-banner__t2">최대 30% 할인</p>
-                                                </div>
+
+                                            <div class="demo-minicate">
+                                                <button type="button" class="demo-minicate__item"><span class="demo-minicate__circle">아</span><span>아우터</span></button>
+                                                <button type="button" class="demo-minicate__item"><span class="demo-minicate__circle">팬</span><span>팬츠</span></button>
+                                                <button type="button" class="demo-minicate__item"><span class="demo-minicate__circle">신</span><span>신발</span></button>
+                                                <button type="button" class="demo-minicate__item"><span class="demo-minicate__circle">액</span><span>액세서리</span></button>
+                                                <button type="button" class="demo-minicate__item"><span class="demo-minicate__circle">세</span><span>세일</span></button>
                                             </div>
                                         </div>
 
-                                        <div class="demo-banner__pagination-wrap">
-                                            <span class="demo-banner__current">01</span>
-                                            <div class="swiper-pagination demo-banner__pagination"></div>
-                                            <span class="demo-banner__total">03</span>
+                                        <!-- 탭: 카테고리 -->
+                                        <div class="demo-tabpanel" data-demo-tabpanel="category">
+                                            <div class="demo-brandnav">
+                                                <button type="button" class="demo-brandnav__item is-active">전체보기</button>
+                                                <button type="button" class="demo-brandnav__item">반스플라이</button>
+                                                <button type="button" class="demo-brandnav__item">키돈</button>
+                                                <button type="button" class="demo-brandnav__item">아머드클로</button>
+                                                <button type="button" class="demo-brandnav__item">수피젠</button>
+                                            </div>
+                                            <div class="demo-prodgrid">
+                                                <div class="demo-prodcard"><div class="placeholder-media"><span>상품<em>이미지</em></span></div><p>택티컬 자켓</p><span>128,000원</span></div>
+                                                <div class="demo-prodcard"><div class="placeholder-media"><span>상품<em>이미지</em></span></div><p>플레이트 캐리어</p><span>156,000원</span></div>
+                                                <div class="demo-prodcard"><div class="placeholder-media"><span>상품<em>이미지</em></span></div><p>컴뱃 팬츠</p><span>89,000원</span></div>
+                                                <div class="demo-prodcard"><div class="placeholder-media"><span>상품<em>이미지</em></span></div><p>택티컬 캡</p><span>32,000원</span></div>
+                                            </div>
                                         </div>
 
-                                        <button type="button" class="demo-banner__nav demo-banner__nav--prev" id="demoBannerPrev" aria-label="이전 배너">
-                                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                        </button>
-                                        <button type="button" class="demo-banner__nav demo-banner__nav--next" id="demoBannerNext" aria-label="다음 배너">
-                                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                        </button>
-                                    </div>
-
-                                    <div class="demo-minicate">
-                                        <button type="button" class="demo-minicate__item"><span class="demo-minicate__circle">아</span><span>아우터</span></button>
-                                        <button type="button" class="demo-minicate__item"><span class="demo-minicate__circle">팬</span><span>팬츠</span></button>
-                                        <button type="button" class="demo-minicate__item"><span class="demo-minicate__circle">신</span><span>신발</span></button>
-                                        <button type="button" class="demo-minicate__item"><span class="demo-minicate__circle">액</span><span>액세서리</span></button>
-                                        <button type="button" class="demo-minicate__item"><span class="demo-minicate__circle">세</span><span>세일</span></button>
+                                        <!-- 탭: 브랜드페이지 -->
+                                        <div class="demo-tabpanel" data-demo-tabpanel="brand">
+                                            <div class="demo-brand-hero">
+                                                <div class="placeholder-media"><span>브랜드 배너<em>이미지</em></span></div>
+                                                <div class="demo-brand-hero__text">
+                                                    <p class="demo-banner__t1">VANCEFLY</p>
+                                                    <p class="demo-banner__t2">하이엔드 택티컬 웨어</p>
+                                                </div>
+                                            </div>
+                                            <div class="demo-prodgrid">
+                                                <div class="demo-prodcard"><div class="placeholder-media"><span>상품<em>이미지</em></span></div><p>윈드브레이커</p><span>142,000원</span></div>
+                                                <div class="demo-prodcard"><div class="placeholder-media"><span>상품<em>이미지</em></span></div><p>테크 베스트</p><span>168,000원</span></div>
+                                                <div class="demo-prodcard"><div class="placeholder-media"><span>상품<em>이미지</em></span></div><p>카고 팬츠</p><span>98,000원</span></div>
+                                                <div class="demo-prodcard"><div class="placeholder-media"><span>상품<em>이미지</em></span></div><p>택티컬 벨트</p><span>45,000원</span></div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

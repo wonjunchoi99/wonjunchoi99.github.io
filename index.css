@@ -132,7 +132,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     .reveal-media { opacity: 1; transform: none; }
 }
 
-/* ---------- Grain texture (site-wide, fixed, adds depth to flat background) ---------- */
+/* 배경 질감(그레인) */
 .grain {
     position: fixed;
     inset: 0;

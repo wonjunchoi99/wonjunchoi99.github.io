@@ -90,12 +90,16 @@
     const lightboxClose = document.getElementById('lightbox-close');
     const lightboxPrev = document.getElementById('lightbox-prev');
     const lightboxNext = document.getElementById('lightbox-next');
+    const lightboxZoomIn = document.getElementById('lightbox-zoom-in');
+    const lightboxZoomOut = document.getElementById('lightbox-zoom-out');
+    const lightboxZoomReset = document.getElementById('lightbox-zoom-reset');
 
     if (bannerItems.length && lightbox) {
         let currentIndex = 0;
         let lastFocused = null;
+        let currentZoom = null;
 
-        // 사진을 자유롭게 확대/이동: 휠로 확대, 드래그로 이동, 더블클릭으로 토글
+        // 사진을 버튼/휠로 확대, 확대된 상태에서는 드래그로 이동
         const setupZoomPan = (img) => {
             let scale = 1;
             let tx = 0;
@@ -108,7 +112,7 @@
 
             const apply = () => {
                 img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-                img.style.cursor = scale > 1 ? 'grab' : 'zoom-in';
+                img.style.cursor = scale > 1 ? 'grab' : 'default';
             };
 
             const setScale = (next) => {
@@ -124,12 +128,6 @@
                 e.preventDefault();
                 setScale(scale + (e.deltaY < 0 ? 0.3 : -0.3));
             }, { passive: false });
-
-            img.addEventListener('dblclick', () => setScale(scale > 1 ? 1 : 2.5));
-
-            img.addEventListener('click', () => {
-                if (!dragging && scale === 1) setScale(2.2);
-            });
 
             img.addEventListener('pointerdown', (e) => {
                 if (scale <= 1) return;
@@ -151,17 +149,24 @@
             img.addEventListener('pointercancel', endDrag);
 
             apply();
+
+            return {
+                zoomIn: () => setScale(scale + 0.4),
+                zoomOut: () => setScale(scale - 0.4),
+                reset: () => setScale(1),
+            };
         };
 
         const renderStage = (index) => {
             const item = bannerItems[index];
             const source = item.querySelector('.placeholder-media, img');
             lightboxStage.innerHTML = '';
+            currentZoom = null;
 
             if (source) {
                 const clone = source.cloneNode(true);
                 lightboxStage.appendChild(clone);
-                if (clone.tagName === 'IMG') setupZoomPan(clone);
+                if (clone.tagName === 'IMG') currentZoom = setupZoomPan(clone);
             }
 
             lightboxCaption.innerHTML = '';

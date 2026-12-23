@@ -99,7 +99,48 @@
             const item = bannerItems[index];
             const source = item.querySelector('.placeholder-media, img');
             lightboxStage.innerHTML = '';
-            if (source) lightboxStage.appendChild(source.cloneNode(true));
+
+            let annotations = [];
+            if (item.dataset.annotations) {
+                try {
+                    annotations = JSON.parse(item.dataset.annotations);
+                } catch (err) {
+                    annotations = [];
+                }
+            }
+
+            if (source && annotations.length) {
+                const media = document.createElement('div');
+                media.className = 'lightbox__media';
+                media.appendChild(source.cloneNode(true));
+
+                annotations.forEach((a) => {
+                    const marker = document.createElement('button');
+                    marker.type = 'button';
+                    marker.className = 'lightbox-annotation' + (a.x > 55 ? ' lightbox-annotation--flip' : '');
+                    marker.style.left = a.x + '%';
+                    marker.style.top = a.y + '%';
+                    marker.setAttribute('aria-label', a.label);
+
+                    const label = document.createElement('span');
+                    label.className = 'lightbox-annotation__label';
+                    label.textContent = a.label;
+                    marker.appendChild(label);
+
+                    marker.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const wasActive = marker.classList.contains('is-active');
+                        media.querySelectorAll('.lightbox-annotation.is-active').forEach((m) => m.classList.remove('is-active'));
+                        if (!wasActive) marker.classList.add('is-active');
+                    });
+
+                    media.appendChild(marker);
+                });
+
+                lightboxStage.appendChild(media);
+            } else if (source) {
+                lightboxStage.appendChild(source.cloneNode(true));
+            }
 
             lightboxCaption.innerHTML = '';
             const title = item.dataset.title;

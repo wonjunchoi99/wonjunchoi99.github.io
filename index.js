@@ -109,12 +109,33 @@
                 }
             }
 
-            if (source && annotations.length) {
+            if (source && annotations.length && source.tagName === 'IMG') {
+                const layout = document.createElement('div');
+                layout.className = 'lightbox__annotated';
+
                 const media = document.createElement('div');
                 media.className = 'lightbox__media';
                 media.appendChild(source.cloneNode(true));
 
-                annotations.forEach((a) => {
+                const detail = document.createElement('div');
+                detail.className = 'lightbox__detail';
+                const detailZoom = document.createElement('div');
+                detailZoom.className = 'lightbox__detail-zoom';
+                const detailLabel = document.createElement('p');
+                detailLabel.className = 'lightbox__detail-label';
+                detailLabel.textContent = '설명을 보려면 사진 위의 점을 눌러보세요';
+                detail.appendChild(detailZoom);
+                detail.appendChild(detailLabel);
+
+                const showDetail = (a) => {
+                    detailZoom.style.backgroundImage = `url("${source.src}")`;
+                    detailZoom.style.backgroundSize = '450%';
+                    detailZoom.style.backgroundPosition = `${a.x}% ${a.y}%`;
+                    detailLabel.textContent = a.label;
+                    detail.classList.add('has-detail');
+                };
+
+                annotations.forEach((a, i) => {
                     const marker = document.createElement('button');
                     marker.type = 'button';
                     marker.className = 'lightbox-annotation' + (a.x > 55 ? ' lightbox-annotation--flip' : '');
@@ -131,13 +152,20 @@
                         e.stopPropagation();
                         const wasActive = marker.classList.contains('is-active');
                         media.querySelectorAll('.lightbox-annotation.is-active').forEach((m) => m.classList.remove('is-active'));
-                        if (!wasActive) marker.classList.add('is-active');
+                        if (!wasActive) {
+                            marker.classList.add('is-active');
+                            showDetail(a);
+                        }
                     });
 
                     media.appendChild(marker);
+
+                    if (i === 0) showDetail(a);
                 });
 
-                lightboxStage.appendChild(media);
+                layout.appendChild(media);
+                layout.appendChild(detail);
+                lightboxStage.appendChild(layout);
             } else if (source) {
                 lightboxStage.appendChild(source.cloneNode(true));
             }

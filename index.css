@@ -984,9 +984,12 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     .lightbox__content { flex-direction: column; }
 }
 
-.lightbox__stage {
+.lightbox__stage-wrap {
+    position: relative;
     flex: 1;
     min-width: 0;
+}
+.lightbox__stage {
     position: relative;
     overflow: hidden;
     display: flex;
@@ -1005,6 +1008,33 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     border-radius: var(--radius-soft);
     touch-action: none;
     user-select: none;
+}
+
+.lightbox__zoom-controls {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    background: rgba(17, 17, 17, 0.75);
+    backdrop-filter: blur(6px);
+}
+.lightbox__zoom-controls button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: #fff;
+    transition: background 0.2s var(--ease);
+}
+.lightbox__zoom-controls button:hover {
+    background: rgba(255, 255, 255, 0.16);
 }
 
 .lightbox__caption {
